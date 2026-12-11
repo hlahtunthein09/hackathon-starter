@@ -1,5 +1,13 @@
 # CampusFix database handoff
 
+## Current release status - 11 December 2026, 23:00 Thailand
+
+Role registration (`20261211140000`) and responsibilities (`20261211143000`) are now applied on the verified `hackathon` / `hzjxeltklxfbgdlkspqz` project, after the matching frontend was deployed. All eleven migration versions align. New accounts complete private role/ID registration and receive the approved demo responsibility atomically; existing accounts and inactive memberships were not automatically changed. Types were regenerated from the actual database; the temporary local type overlay was removed. The older operator-only enrollment descriptions below are historical, not the current new-account policy.
+
+`node --env-file=.env.local scripts/release-acceptance.mjs --authorized` is an opt-in hosted mutation suite: four retained synthetic role accounts, role/assignment allow-deny checks, actual deployed image-form publication and byte-verified retrieval, then exact-ID soft withdrawal. Its private handoff/evidence stays in ignored `.env.campusfix-release-acceptance.json`. First execution passed eight groups; six test reports withdrawn, image serving then 404. It is not part of `npm run check`; rerunning requires authorization and can create additional fictional reports. No physical deletion or automatic reactivation of legacy accounts.
+
+Upload recovery now withdraws before independent cleanup only when finalization has not been attempted. After an uncertain finalization it does not delete/withdraw; exact image-path confirmation returns success, otherwise UI directs users to My Posts. Same-form retry protection is not durable idempotency. Existing abandoned private objects may remain. A previous-code deployment alone is not a safe schema rollback; review signup-trigger compatibility before any rollback.
+
 Expected dedicated project: `hackathon`, ref `hzjxeltklxfbgdlkspqz`. CLI 3.5.0. Existing smoke migration: `20261210185806_infrastructure_smoke_test.sql`. Preserve it. Domain migration `20261211050000_campusfix.sql` was applied with PO authorization on 2026-12-11; local/remote history matches and a follow-up dry run reports up to date. Applied file must be retained unchanged from this point onward.
 
 The previous CLI identity blocker is resolved: this continuation verified the expected account, linked project and empty pre-domain schema before application. Do not log in/out, relink, switch projects, reset, repair or upgrade as a workaround for future failures.

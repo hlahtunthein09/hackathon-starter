@@ -176,6 +176,7 @@ export type Database = {
         Row: {
           approved: boolean
           display_name: string
+          registration_pending: boolean
           role: string
           user_id: string
         }
@@ -183,12 +184,14 @@ export type Database = {
         Insert: {
           approved?: boolean
           display_name: string
+          registration_pending?: boolean
           role?: string
           user_id: string
         }
         Update: {
           approved?: boolean
           display_name?: string
+          registration_pending?: boolean
           role?: string
           user_id?: string
         }
@@ -451,6 +454,36 @@ export type Database = {
           },
         ]
       }
+      registration_ids: {
+        Row: {
+          created_at: string
+          registration_id: string
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          registration_id: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          registration_id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registration_ids_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "members"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       review_assignments: {
         Row: {
           service: string
@@ -583,6 +616,10 @@ export type Database = {
         Returns: boolean
       }
       is_member: { Args: Record<PropertyKey, never>; Returns: boolean }
+      valid_registration_responsibility: {
+        Args: { p_location: string; p_role: string; p_service: string }
+        Returns: boolean
+      }
       visible: {
         Args: {
           mode: string
@@ -609,6 +646,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      campusfix_complete_registration: {
+        Args: {
+          p_location: string
+          p_registration_id: string
+          p_role: string
+          p_service: string
+        }
+        Returns: boolean
+      }
       campusfix_create: { Args: { p_input: Json }; Returns: string }
       campusfix_create_with_image: {
         Args: {
@@ -684,6 +730,14 @@ export type Database = {
         Returns: undefined
       }
       campusfix_private_notes: { Args: { p_id: string }; Returns: Json }
+      campusfix_registration_ready: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      campusfix_responsibilities_ready: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       campusfix_storage_permission: {
         Args: { p_operation: string; p_path: string }
         Returns: boolean
