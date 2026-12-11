@@ -1,0 +1,2 @@
+# Database setup (next stage)
+This is an unlinked placeholder, not a configured Supabase CLI project. No existing migrations or seeds were imported. After confirming the dedicated project, initialize CLI config, link, inspect migration history and check read-only access. Do not run `db reset` or `migration repair` to solve access errors. Keep the generated config and migration SQL tracked; ignore temporary linkage state. Generate database types after the approved schema is applied.
