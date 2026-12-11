@@ -4,7 +4,9 @@ import { interact } from '@/features/campusfix/actions';
 import { ActionForm } from './action-form';
 import { getPrivateNotes } from '@/features/campusfix/data';
 import Image from 'next/image';
-import {CircleDot,Clock3,CheckCircle2,Shield,MapPin,Megaphone,MessageSquareText,ArrowUpRight,Star} from 'lucide-react';
+import {CircleDot,Clock3,CheckCircle2,MapPin,MessageSquareText,ArrowUpRight,Star} from 'lucide-react';
+import { Avatar } from './avatar';
+import { demoIssueImage } from '@/features/campusfix/demo-presentation';
 
 const Hidden = ({ name, value }: { name: string; value: string }) => <input type="hidden" name={name} value={value} />;
 export async function PostCard({ post, review = false, privateDetails = false }: { post: Card; review?: boolean; privateDetails?: boolean }) {
@@ -13,17 +15,20 @@ export async function PostCard({ post, review = false, privateDetails = false }:
   const status = post.status?.replaceAll('_', ' ');
   const visibilityLabel = post.withdrawn ? 'Withdrawn' : [post.visibility === 'confidential' ? 'Confidential' : '', post.moderation === 'pending' ? 'Awaiting independent review' : post.moderation === 'hidden' ? 'Hidden after review' : ''].filter(Boolean).join(' · ');
   const StatusIcon=post.status==='resolved'?CheckCircle2:post.status==='in_progress'?Clock3:CircleDot;
+  const image = demoIssueImage(post.id, post.image);
+  const statusClass = post.status === 'resolved' ? 'status-resolved' : post.status === 'in_progress' ? 'status-in_progress' : 'status-open';
+  const priorityClass = post.priority === 'high' ? 'priority-high' : post.priority === 'medium' ? 'priority-medium' : 'priority-low';
   return <article className={`post-card ${post.type==='announcement'?'announcement-card':''} ${post.withdrawn?'withdrawn-card':''}`} data-status={post.status} aria-labelledby={`title-${post.id}`}>
-    <header className="post-author-row"><span aria-hidden="true" className={`avatar ${post.authorLabel.startsWith('Anonymous')?'anonymous-avatar':''}`}>{post.authorLabel.startsWith('Anonymous')?<Shield size={20}/>:post.type==='announcement'?<Megaphone size={20}/>:Array.from(post.authorLabel.trim()).slice(0,2).join('')}</span><div className="author-details">
+    <header className="post-author-row"><Avatar name={post.authorLabel} role={post.role}/><div className="author-details">
       <p className="author">{post.authorLabel} <span className="author-role">{post.role}</span></p>
       <p className="post-meta"><time dateTime={post.createdAt}>{new Intl.DateTimeFormat('en-GB', { month:'short',day:'numeric',hour:'numeric',minute:'2-digit', timeZone: 'Asia/Bangkok' }).format(new Date(post.createdAt))}</time>{post.editedAt?' · Edited':''}</p></div>
+      {post.type==='issue'&&<div className="post-progress">{post.status&&<span className={`status-label ${statusClass}`}><StatusIcon size={15} aria-hidden="true"/>{status}</span>}{post.priority&&<p className={`reported-priority ${priorityClass}`}>Reported priority: {post.priority}</p>}</div>}
     </header>
-    <p className="post-context"><span>{post.type==='announcement'?'Public announcement':post.category}</span>{post.location&&<span><MapPin size={14} aria-hidden="true"/>{post.location}</span>}</p>
+    <p className="post-context"><span className="category-label">{post.type==='announcement'?'Public announcement':post.category}</span>{post.location&&<span><MapPin size={14} aria-hidden="true"/>{post.location}</span>}</p>
     <h2 id={`title-${post.id}`}><Link href={`/posts/${post.id}`}>{post.title}</Link></h2>
-    {post.type==='issue'&&<div className="post-progress">{post.status&&<span className={`status-label status-${post.status}`}><StatusIcon size={15} aria-hidden="true"/>{status}</span>}{post.priority&&<p className={`reported-priority priority-${post.priority}`}>Reported priority: {post.priority}</p>}</div>}
     <p className="post-body">{post.body}</p>
     {visibilityLabel&&<p className="post-status">{visibilityLabel}</p>}
-    {post.image&&<figure className="post-image"><a href={post.image.src} target="_blank" rel="noreferrer" aria-label="Inspect report image in a new tab"><Image src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} sizes="(max-width:740px) 100vw, (max-width:1180px) 70vw, 680px" unoptimized={post.image.src.startsWith('/api/')} /><span><ArrowUpRight size={15} aria-hidden="true"/>View image</span></a>{post.image.src.startsWith('/images/')&&<figcaption>Illustrative demo image</figcaption>}</figure>}
+    {image&&<figure className="post-image"><a href={image.src} target="_blank" rel="noreferrer" aria-label="Inspect report image in a new tab"><Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width:740px) 100vw, (max-width:1180px) 70vw, 680px" unoptimized={image.src.startsWith('/api/')} /><span><ArrowUpRight size={15} aria-hidden="true"/>View image</span></a>{image.src.startsWith('/images/')&&<figcaption>Illustrative demo image</figcaption>}</figure>}
     {details?.error && <p className="form-error">{details.error}</p>}
     {details?.notes?.lastDecision && <p>Last review: {details.notes.lastDecision.action} · {details.notes.lastDecision.reason}</p>}
     {!!details?.notes?.flagReasons.length && <p>Flag reasons: {details.notes.flagReasons.map(reason => reason.replaceAll('_', ' ')).join(', ')}</p>}

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getContext, getDiscovery, type FeedMode } from '@/features/campusfix/data';
 import { PostCard } from './post-card';
+import { Avatar } from './avatar';
 import { discoveryInput, parseFilters, filterHref, type SearchParams } from '@/features/campusfix/discovery';
 import { DiscoveryForm } from './discovery-form';
 import { PenLine, Megaphone, ArrowRight } from 'lucide-react';
@@ -17,7 +18,7 @@ export async function Feed({ mode, title, params = {}, announcements = false }: 
     <header className="page-header"><h1>{mode === 'home' && !announcements ? 'Home feed' : title}</h1><span className="demo-indicator">Fictional demo</span></header>
     <div className="feed-body">
       {context.viewer?.approved ? <section className="compact-composer" aria-label="Create a community post">
-        <div className="composer-entry"><span className="avatar" aria-hidden="true">{context.viewer.displayName.slice(0, 2).toUpperCase()}</span><Link href="/posts/new" className="composer-prompt">Report an issue on campus<PenLine size={20} aria-hidden="true"/></Link></div>
+        <div className="composer-entry"><Avatar name={context.viewer.displayName} role={context.viewer.role}/><Link href="/posts/new" className="composer-prompt">Report an issue on campus<PenLine size={20} aria-hidden="true"/></Link></div>
         {context.viewer.role !== 'student' && <div className="composer-shortcuts"><Link href="/posts/new" className="composer-action" aria-label="Report an issue"><PenLine size={18} aria-hidden="true"/><span>Report an issue</span></Link><Link href="/posts/new?type=announcement" className="composer-action" aria-label="Create announcement"><Megaphone size={18} aria-hidden="true"/><span>Announcement</span></Link></div>}
       </section> : context.signedIn ? <div className="guest-welcome"><div><strong>Your account is awaiting approval</strong><p>You can browse now. Ask the demo operator for posting access.</p></div><Link href="/account" className="text-action">My account</Link></div> : <section className="guest-welcome"><div><strong>Report campus issues. Follow the response.</strong><p>Sign in to support reports and participate with approval.</p></div><Link href="/auth/login" className="button">Sign in</Link></section>}
       <DiscoveryForm key={filterHref(path, filters, filters.offset)} filters={filters} path={path}/>

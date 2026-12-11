@@ -1,0 +1,108 @@
+{
+  "status": "READY_FOR_REMOTE_APPROVAL",
+  "project": {
+    "name": "hackathon",
+    "ref": "hzjxeltklxfbgdlkspqz",
+    "account": "hlahtuntheinbatman12@gmail.com"
+  },
+  "remoteInspection": "PASS",
+  "unresolvedPrerequisites": [],
+  "assets": [
+    {
+      "id": "final-demo-projector",
+      "source": "sample_profiles_and_issue_images/projector_malfunction_report_by_female_student_for_university.jpg",
+      "path": "/images/demo-final-projector.jpg",
+      "alt": "Illustrative demo photo of a classroom projector displaying a broad purple band across the screen",
+      "width": 1280,
+      "height": 960,
+      "aspectRatio": 1.3333333333333333,
+      "format": "jpeg",
+      "sha256": "bb324de955e805bf9ed87e7362518778e552f2a84c7981a74d57fd5940ec950e",
+      "bytes": 87763
+    },
+    {
+      "id": "final-demo-aircon",
+      "source": "sample_profiles_and_issue_images/aircon_leakage_report_by_male_student_from_domitory.jpg",
+      "path": "/images/demo-final-aircon.jpg",
+      "alt": "Illustrative demo photo of water dripping from a wall-mounted air conditioner beside a window",
+      "width": 1280,
+      "height": 960,
+      "aspectRatio": 1.3333333333333333,
+      "format": "jpeg",
+      "sha256": "ee908b853e493f3ebae76db48f8b7e0e45378b2b8d251ad08a2e46907c49948d",
+      "bytes": 128375
+    },
+    {
+      "id": "final-demo-litter",
+      "source": "sample_profiles_and_issue_images/reckless_smoking_issue_report_by_staff.jpg",
+      "path": "/images/demo-final-cigarette-litter.jpg",
+      "alt": "Illustrative demo photo of cigarette butts on the ground beneath a no-smoking sign beside a walkway",
+      "width": 1280,
+      "height": 960,
+      "aspectRatio": 1.3333333333333333,
+      "format": "jpeg",
+      "sha256": "06d5d5abf8e0ead0d0a0c5300f5a15ba854981ede4629f739d1950638edb5fa9",
+      "bytes": 247019
+    }
+  ],
+  "replacements": [
+    {
+      "postId": "6772cfbf-3f31-4eff-995f-7b91e62205b1",
+      "title": "Projector colours make lecture slides hard to read",
+      "current": "projector",
+      "currentAsset": {
+        "alt": "Illustrative demo photo of a classroom projection problem",
+        "height": 941,
+        "id": "projector",
+        "path": "/images/Empty_Classroom_with_Glitching_Projection.png",
+        "width": 1672
+      },
+      "proposed": "final-demo-projector",
+      "changedField": "demo_image_id"
+    },
+    {
+      "postId": "772e9bbd-1b15-4d16-a8c7-5b047fd5a942",
+      "title": "Air conditioner is dripping onto the classroom floor",
+      "current": "aircon",
+      "currentAsset": {
+        "alt": "Illustrative demo photo of water dripping below an air conditioner",
+        "height": 1086,
+        "id": "aircon",
+        "path": "/images/ChatGPT_Image_Dec_11_2026_12_46_57_PM.png",
+        "width": 1448
+      },
+      "proposed": "final-demo-aircon",
+      "changedField": "demo_image_id"
+    }
+  ],
+  "newReport": {
+    "actor": "existing approved Staff demo account",
+    "existingId": null,
+    "input": {
+      "type": "issue",
+      "category": "uni-facilities",
+      "location": "demo-campus",
+      "priority": "medium",
+      "anonymous": false,
+      "confidential": false,
+      "title": "Cigarette litter near a campus walkway",
+      "body": "Fictional report for the controlled CampusFix demonstration. Cigarette butts have accumulated near a shared campus walkway. Could the responsible team clean the area and remind campus users to keep shared spaces clean?"
+    },
+    "image": "final-demo-litter",
+    "expectedStatus": "open",
+    "expectedStars": 0,
+    "expectedResponses": 0
+  },
+  "unchanged": "All sixteen curated rows except the two exact demo_image_id fields; existing asset rows, authors, roles, anonymity, content, routing, priorities, statuses, timestamps, supports, flags, responses, moderation, versions and image-upload rows",
+  "databaseOperations": [
+    "Insert up to three new demo_assets rows (never overwrite existing assets)",
+    "Normal campusfix_create RPC through existing Staff sign-in, once, with durable uncertain-result retry barrier",
+    "One guarded serializable transaction for catalog additions and three exact-ID demo_image_id associations",
+    "Read-only before/after preservation and public feed/detail verification"
+  ],
+  "expectedPublicCount": 17,
+  "snapshotHash": "ebeb9c1de67faa92bda475d8235baab1cfe5c07b048d5368c6355fe99a793a32",
+  "localValidation": "PASS: full JPEG decode, intrinsic dimensions, confined file paths, matching source/destination SHA-256; no original overwritten",
+  "publication": "Local assets only; not deployed",
+  "digest": "a41be4f569d6376969c82352f7d72b9c9820b20ebf9edff5bd43efbbff7a2911"
+}

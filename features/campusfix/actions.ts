@@ -33,13 +33,17 @@ export async function authenticate(_: ActionState, form: FormData): Promise<Acti
     if (mode === 'signup') {
       const registration = registrationInput.safeParse({ ...input.data, displayName: value(form, 'displayName') });
       if (!registration.success) return { error: 'Enter a display name of 1–60 characters.' };
-      const { error } = await client.auth.signUp({ ...input.data, options: { data: { display_name: registration.data.displayName } } });
+      const { data, error } = await client.auth.signUp({ ...input.data, options: { data: { display_name: registration.data.displayName } } });
       if (error) return { error: 'Registration could not be completed. Ask the demo operator for help.' };
-      return { success: 'Account created. You can sign in immediately. Posting requires demo operator approval; privileged roles are provisioned separately.' };
+      if (!data.session) return { success: 'Account created. Check your email if confirmation is requested, then sign in.' };
+      const membership = await client.rpc('campusfix_viewer');
+      const viewer = viewerSchema.safeParse(membership.data);
+      if (membership.error || !viewer.success || !viewer.data.approved) return { success: 'Account created and signed in. Immediate Student participation is not enabled on this server yet; ask the demo operator to finish the signup update.' };
+    } else {
+      if (mode !== 'login') return { error: 'Invalid authentication request.' };
+      const { error } = await client.auth.signInWithPassword(input.data);
+      if (error) return { error: 'Unable to sign in. Check your email and password.' };
     }
-    if (mode !== 'login') return { error: 'Invalid authentication request.' };
-    const { error } = await client.auth.signInWithPassword(input.data);
-    if (error) return { error: 'Unable to sign in. Check your email and password.' };
   } catch { return { error: 'Authentication is unavailable. Please try again.' }; }
   revalidatePath('/', 'layout');
   redirect('/');
