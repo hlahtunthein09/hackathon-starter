@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { randomBytes } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
+import { withProvisioningSchema } from './provision-preflight.mjs';
 
 const ref = 'hzjxeltklxfbgdlkspqz';
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -17,6 +18,10 @@ const identity = JSON.parse(run(['whoami']));
 if (identity.email !== 'hlahtuntheinbatman12@gmail.com') throw new Error('Wrong CLI account');
 const projects = JSON.parse(run(['projects','list','--output','json']));
 if (!projects.some(p => p.ref === ref && p.name === 'hackathon' && p.linked)) throw new Error('Wrong linked project');
+const publishable = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+if (!publishable?.startsWith('sb_publishable_')) throw new Error('Application publishable key required for schema preflight');
+const readiness = createClient(url, publishable, { auth: { persistSession: false, autoRefreshToken: false } });
+await withProvisioningSchema(readiness, async () => {
 const keys = JSON.parse(run(['projects','api-keys',`--remote=${ref}`,'--reveal','--output','json']));
 const key = keys.find(k => k.type === 'secret')?.api_key;
 if (!key) throw new Error('Operator secret key unavailable');
@@ -46,7 +51,7 @@ const uuid = /^[0-9a-f-]{36}$/;
 const updates = definitions.map(([name,,role]) => {
   const actor = stored.actors[name];
   if (!uuid.test(actor.id)) throw new Error('Invalid actor UUID');
-  return `update campusfix.members set approved=true,role='${role}' where user_id='${actor.id}';`;
+  return `update campusfix.members set approved=true,registration_pending=false,role='${role}' where user_id='${actor.id}';`;
 });
 const assignments = `
 insert into campusfix.service_assignments(user_id,service,location_id) values
@@ -59,3 +64,4 @@ await writeFile(sqlFile, `begin;\n${updates.join('\n')}\n${assignments}\ncommit;
 run(['db','query','--remote','--file',sqlFile,'--yes']);
 console.log('PASS: seven synthetic Auth actors approved; trusted roles and exact demo assignments provisioned.');
 console.log('Private operator handoff: .env.campusfix-demo.json (ignored). No credentials printed.');
+});

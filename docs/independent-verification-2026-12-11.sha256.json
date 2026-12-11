@@ -1,0 +1,170 @@
+[
+  {
+    "path": "AGENTS.md",
+    "sha256": "cbb59d07d05bc47daa05145d7c9e5539f55d8e7e0339a5f0bc7e5ce7daab5b41"
+  },
+  {
+    "path": "package.json",
+    "sha256": "9a0d45e34d1e9495720aeb978a819fff81214e4e1414cd151fc4ab097456e87a"
+  },
+  {
+    "path": "features/campusfix/registration.ts",
+    "sha256": "6a2b70a1d956553b1fdd8161b19099705cad3ce7b3b6f088b06eedb2e95147b8"
+  },
+  {
+    "path": "features/campusfix/contracts.ts",
+    "sha256": "1af756eb5d4e42298b0fd627fcad7f8c20f014efd66b1ec1f560066e3c4ddfee"
+  },
+  {
+    "path": "features/campusfix/responsibilities.ts",
+    "sha256": "945c5d142d5e54a87e1697b62b830a3a84f519d953f833df8777b1f19467d27d"
+  },
+  {
+    "path": "features/campusfix/membership.ts",
+    "sha256": "766e5b9649cca08ad33adb8789ffe5a1b513312d8fb70af57336912c768d5240"
+  },
+  {
+    "path": "features/campusfix/data.ts",
+    "sha256": "2562b2d06a6190f650a14e4dcfbe7c49b80a7666ec20369446bba5be84f97a77"
+  },
+  {
+    "path": "features/campusfix/actions.ts",
+    "sha256": "3050cb619b46530350f7cc0f7211694f841dba4c9cd430933602d7240d2af64c"
+  },
+  {
+    "path": "features/campusfix/image-upload.ts",
+    "sha256": "f8d9db8d57bbbe624f979f2117ae0875873c661210177e67bae42e8c3fb0f65c"
+  },
+  {
+    "path": "features/campusfix/image-validation.ts",
+    "sha256": "7a772ad5d79296f95bdf8d8b448e0b480f0a278a9bfe12f8db528ce6e3972223"
+  },
+  {
+    "path": "components/campusfix/action-form.tsx",
+    "sha256": "a0e6b78537abe03c9c729ff4a761542eb8544fda4eec042a9d8ed9120984572c"
+  },
+  {
+    "path": "components/campusfix/composer.tsx",
+    "sha256": "ce287ed0e013c9d804adb9e94ceb274923d26240bb927ed161f765bcd6d1664f"
+  },
+  {
+    "path": "components/campusfix/registration-fields.tsx",
+    "sha256": "0b09cbb53741f95bd9c787d2be8d402de5606692a99c3d6fc3328d518d18077a"
+  },
+  {
+    "path": "components/campusfix/sign-up-form.tsx",
+    "sha256": "4abb7a94839df6c47daae86ef96b3c8d0296d18140f3e67ece3f7a7dff5203dd"
+  },
+  {
+    "path": "components/campusfix/ui-check.tsx",
+    "sha256": "3a257fbae0ffb9f902904adfc8006de193eb2ca61b91df7bd66b4ebb16387376"
+  },
+  {
+    "path": "components/campusfix/account-access-notice.tsx",
+    "sha256": "e228ba4d737e0563473fb4697676559f4273f3c0a9f0806b980c06429381282d"
+  },
+  {
+    "path": "components/campusfix/feed.tsx",
+    "sha256": "982b5738761e3b482ab1471b476b2a8fe8e02ad333a76efcd1be4ceeaf70337d"
+  },
+  {
+    "path": "app/auth/complete-registration/page.tsx",
+    "sha256": "9057790fb379af1daffaae077d00f615c911f50dbdabb7602d4a15be1045145b"
+  },
+  {
+    "path": "app/ui-check/page.tsx",
+    "sha256": "b3823c45f0d7fa347e5b6d8a503949b519c7a266c4cb79152f4a466cd33143b2"
+  },
+  {
+    "path": "app/api/posts/[id]/image/route.ts",
+    "sha256": "197c348e4d6b97abeec43c8ea170c18a201729014f62d7c57a8f70cd7a68bba1"
+  },
+  {
+    "path": "scripts/provision-demo.mjs",
+    "sha256": "eda40ec99a2e7bcad67a63a5995d632b19afb54ab742808a5af851e7758e5bfe"
+  },
+  {
+    "path": "scripts/provision-preflight.mjs",
+    "sha256": "17318c129efbe4f1e75bdb48f1bf0d660f46fbd5483a742d4910249bc5f932d2"
+  },
+  {
+    "path": "scripts/audit-image-upload.mjs",
+    "sha256": "90ca2a7252ea771241b8bc88846c164001c758481e33cf7e600b1edd7e79c4ee"
+  },
+  {
+    "path": "scripts/http-smoke.mjs",
+    "sha256": "df7765dac32b7d37fcce748101539603f55cccb3295a5377b3316b90902e3195"
+  },
+  {
+    "path": "supabase/migrations/20261211140000_campusfix_role_registration.sql",
+    "sha256": "f1f4a1b27d95128f96bb68f520e864e6743809efe3c48b206905fbe89d686048"
+  },
+  {
+    "path": "supabase/migrations/20261211143000_campusfix_responsibilities.sql",
+    "sha256": "dae2ceeb6b27dfdb92d09c502cca4d5b15c406fe929a080495e76ba4520cdb19"
+  },
+  {
+    "path": "supabase/migrations/20261211050000_campusfix.sql",
+    "sha256": "c34c2cffd6d0dedb29efce0a80b39cbfb031ec767633f7b05ece3417f497b5eb"
+  },
+  {
+    "path": "supabase/migrations/20261211061000_campusfix_completion.sql",
+    "sha256": "a25371a37fd11cf69fed381dfba047c4cd7a1524128665e19cca4af3c56213e9"
+  },
+  {
+    "path": "supabase/migrations/20261211062500_campusfix_images.sql",
+    "sha256": "50096bb33eeebaf0a2bf5529e982131072fcf9e9346e4cdc91acac25b0a597b2"
+  },
+  {
+    "path": "supabase/migrations/20261211064500_campusfix_download_only.sql",
+    "sha256": "20946447bf8381d73c25945404859924a60e5f639a296d07c4b6e5e724f14352"
+  },
+  {
+    "path": "supabase/migrations/20261211065000_campusfix_download_preflight.sql",
+    "sha256": "a1c3155627522eb0064322bb67c9cf3f98b8c5871ded8516dd94355ff2b7c27e"
+  },
+  {
+    "path": "supabase/migrations/20261211070500_campusfix_stabilization.sql",
+    "sha256": "f0259125c0e0939c951011b878c2d912898d4220b8ef7d7320780a5ab7a3ddb7"
+  },
+  {
+    "path": "supabase/migrations/20261211081500_campusfix_priority.sql",
+    "sha256": "ec7734a28facf8e335989c4a9e78a5f53023a02c20e9266490b02c3cc87f62af"
+  },
+  {
+    "path": "tests/registration.test.ts",
+    "sha256": "9af234351ed22fa33337436570eb43d532d23d367081dd321b26d8d112f2e716"
+  },
+  {
+    "path": "tests/registration-flow.test.ts",
+    "sha256": "30c878ee54a2817d0e635be40e332807d361b96df5db08067d6df6eee847fcfb"
+  },
+  {
+    "path": "tests/registration-migration.test.ts",
+    "sha256": "825334601c6d69e39bbe421ec84d531563c4b6856be08ebfcd3a2c78fd8eb7b0"
+  },
+  {
+    "path": "tests/responsibilities.test.ts",
+    "sha256": "81f0f295d16ac7ea5afb718349c2e961730af6ff695fd19aa2007b8529222d79"
+  },
+  {
+    "path": "tests/responsibilities-migration.test.ts",
+    "sha256": "da0e184f05a54d4e6db6b17f7eeb5e3c86d235f0c7b578300dec7a6d77cb09df"
+  },
+  {
+    "path": "tests/membership.test.ts",
+    "sha256": "4bf7a67e5674154f0d8e284318c8b774747c4a7b3f868be987c023f34d6143b6"
+  },
+  {
+    "path": "tests/provision-preflight.test.ts",
+    "sha256": "161ca0b5c7a4fb2436959eb222c6481f08602190ec787940b8ea09126d3d77c1"
+  },
+  {
+    "path": "tests/image-validation.test.ts",
+    "sha256": "e3763a45fbaf28117bf0d89c5f3058a61b5b16725e2a2ce536121a08c50f35e9"
+  },
+  {
+    "path": "tests/image-upload.test.ts",
+    "sha256": "81cadbbfdab9d54c18c8f94804e1644a86954836a624c85419a739e109fc8faf"
+  }
+]

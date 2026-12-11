@@ -4,20 +4,24 @@ import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
-import { announcementInput, issueInput, transitionInput, viewerSchema, registrationInput } from './contracts';
+import { announcementInput, issueInput, transitionInput, viewerSchema } from './contracts';
+import { registerAccount, completeAccountRegistration, loginDestination, type RegistrationResult } from './registration';
 import {editInput} from './discovery';
-import {uploadIssue} from './image-upload';
+import {uploadIssue, UploadOutcomeUncertainError} from './image-upload';
+import { accountAccess } from './membership';
 
-export type ActionState = { error?: string; success?: string };
+export type ActionState = { error?: string; success?: string; registrationIncomplete?: boolean; uploadUnconfirmed?: boolean };
 const value = (form: FormData, key: string) => String(form.get(key) ?? '');
 const idSchema = z.uuid();
 async function member() {
   const client = await createClient();
   const { data, error } = await client.auth.getClaims();
   if (error || !data?.claims.sub) throw new Error('Sign in to continue.');
-  const result = await client.rpc('campusfix_viewer');
+  const result = await client.rpc('campusfix_viewer').then(result => result, () => { throw new Error('Account access is unavailable. Please try again.'); });
   const viewer = viewerSchema.safeParse(result.data);
-  if (result.error || !viewer.success || !viewer.data.approved) throw new Error('Operator approval is required for this controlled demo.');
+  if (result.error || !viewer.success) throw new Error('Account access is unavailable. Please try again.');
+  const access = accountAccess({ signedIn: true, viewer: viewer.data, error: null });
+  if (access.state !== 'active') throw new Error(`${access.title}. ${access.description}`);
   return { client, viewer: viewer.data,actorId:String(data.claims.sub) };
 }
 function refreshFeeds() {
@@ -28,25 +32,31 @@ export async function authenticate(_: ActionState, form: FormData): Promise<Acti
   const mode = value(form, 'mode');
   const input = z.object({ email: z.email().max(254), password: z.string().min(8).max(128) }).safeParse({ email: value(form, 'email').trim(), password: value(form, 'password') });
   if (!input.success) return { error: 'Enter a valid email and password of 8–128 characters.' };
+  let result: RegistrationResult;
   try {
     const client = await createClient();
     if (mode === 'signup') {
-      const registration = registrationInput.safeParse({ ...input.data, displayName: value(form, 'displayName') });
-      if (!registration.success) return { error: 'Enter a display name of 1–60 characters.' };
-      const { data, error } = await client.auth.signUp({ ...input.data, options: { data: { display_name: registration.data.displayName } } });
-      if (error) return { error: 'Registration could not be completed. Ask the demo operator for help.' };
-      if (!data.session) return { success: 'Account created. Check your email if confirmation is requested, then sign in.' };
-      const membership = await client.rpc('campusfix_viewer');
-      const viewer = viewerSchema.safeParse(membership.data);
-      if (membership.error || !viewer.success || !viewer.data.approved) return { success: 'Account created and signed in. Immediate Student participation is not enabled on this server yet; ask the demo operator to finish the signup update.' };
+      result = await registerAccount(client, { ...input.data, displayName: value(form, 'displayName'), role: value(form, 'role'), registrationId: value(form, 'registrationId'), service: value(form, 'service'), location: value(form, 'location') });
     } else {
       if (mode !== 'login') return { error: 'Invalid authentication request.' };
       const { error } = await client.auth.signInWithPassword(input.data);
       if (error) return { error: 'Unable to sign in. Check your email and password.' };
+      result = await loginDestination(client);
     }
   } catch { return { error: 'Authentication is unavailable. Please try again.' }; }
+  if (!result.destination) return result;
   revalidatePath('/', 'layout');
-  redirect(mode === 'signup' ? '/relevant' : '/');
+  redirect(result.destination);
+}
+export async function completeRegistration(_: ActionState, form: FormData): Promise<ActionState> {
+  let result: RegistrationResult;
+  try {
+    const client = await createClient();
+    result = await completeAccountRegistration(client, { role: value(form, 'role'), registrationId: value(form, 'registrationId'), service: value(form, 'service'), location: value(form, 'location') });
+  } catch { return { error: 'Registration is unavailable. Please try again.' }; }
+  if (!result.destination) return result;
+  revalidatePath('/', 'layout');
+  redirect(result.destination);
 }
 export async function signOut() {
   const client = await createClient();
@@ -54,7 +64,8 @@ export async function signOut() {
   revalidatePath('/', 'layout');
   redirect('/');
 }
-export async function createPost(_: ActionState, form: FormData): Promise<ActionState> {
+export async function createPost(previous: ActionState, form: FormData): Promise<ActionState> {
+  if(previous.uploadUnconfirmed)return {error:new UploadOutcomeUncertainError().message,uploadUnconfirmed:true};
   let id: string;
   try {
     const { client, viewer,actorId } = await member();
@@ -66,6 +77,7 @@ export async function createPost(_: ActionState, form: FormData): Promise<Action
     if (!input.success) return { error: input.error.issues.map(i => i.message).join(' ') };
     if (kind === 'announcement' && viewer.role === 'student') return { error: 'A provisioned publisher role is required.' };
     const file=form.get('image');
+    if(value(form,'imageExpected')==='true'&&(!(file instanceof File)||file.size===0))return {error:'Please select the image again, or remove the attachment before submitting.'};
     if(file instanceof File&&file.size>0) {
       if(kind!=='issue'||raw.confidential||raw.category==='uni-academic')return {error:'Images are available only for ordinary public issue reports.'};
       id=await uploadIssue(client,actorId,{...input.data,type:kind},file);
@@ -75,7 +87,10 @@ export async function createPost(_: ActionState, form: FormData): Promise<Action
       id = result.data;
     }
     refreshFeeds();
-  } catch (error) { return { error: error instanceof Error ? error.message : 'Post was not saved.' }; }
+  } catch (error) {
+    if(error instanceof UploadOutcomeUncertainError)return {error:error.message,uploadUnconfirmed:true};
+    return { error: error instanceof Error ? error.message : 'Post was not saved.' };
+  }
   redirect(`/my-posts?created=${encodeURIComponent(id)}`);
 }
 export async function interact(_: ActionState, form: FormData): Promise<ActionState> {

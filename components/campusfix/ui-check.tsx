@@ -6,6 +6,8 @@ import { Navigation } from './navigation';
 import { PostCard } from './post-card';
 import { Composer } from './composer';
 import { PriorityField } from './priority-field';
+import { AccountAccessNotice } from './account-access-notice';
+import { accountAccess, type MembershipContext } from '@/features/campusfix/membership';
 
 const base: Card = {
   id: '00000000-0000-4000-8000-000000000001', type: 'issue',
@@ -45,6 +47,21 @@ function fixtures(worst: boolean): Card[] {
 }
 
 export function UiCheck({ state, persona }: { state: string; persona: string }) {
+  if (state === 'access') {
+    const viewer = { role: 'student' as const, displayName: 'Fictional member', approved: true, reviewer: false, registrationPending: false };
+    const contexts: MembershipContext[] = [
+      { signedIn: false, viewer: null, error: null },
+      { signedIn: true, viewer, error: null },
+      { signedIn: true, viewer: { ...viewer, approved: false, registrationPending: true }, error: null },
+      { signedIn: true, viewer: { ...viewer, approved: false }, error: null },
+      { signedIn: true, viewer: null, error: 'Simulated membership read failure' },
+    ];
+    return <main className="auth-layout"><h1>Local account-state checks</h1><p>Fictional state fixtures. No account or permission changes.</p>
+      {contexts.map(context => { const access = accountAccess(context); return <section key={access.state} data-account-state={access.state}>
+        <h2>{access.title}</h2>{access.state === 'active' ? <p>{access.description}</p> : <AccountAccessNotice context={context}/>}
+      </section>; })}<Link href="/ui-check">Back to fixtures</Link>
+    </main>;
+  }
   if (state === 'priority') return <main className="auth-layout"><h1>Local priority control check</h1><p>This form only reloads local fixtures. It cannot save a report.</p><form action="/ui-check"><input type="hidden" name="state" value="priority"/><PriorityField value={persona === 'owner' ? 'high' : 'medium'}/></form><Link href="/ui-check">Back to fixtures</Link></main>;
   const signedIn = persona !== 'guest';
   const role = persona === 'staff' ? 'staff' : 'student';

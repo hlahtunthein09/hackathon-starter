@@ -18,11 +18,11 @@ test('safe DTO parsing strips raw anonymous ownership and metadata', () => {
   assert.equal(JSON.stringify(safe).includes('SECRET'), false);
   assert.equal('email' in safe, false);
 });
-test('registration accepts a bounded display name without accepting a role', () => {
-  const input = { email: 'demo@example.invalid', password: 'synthetic-password', displayName: '  Demo Student A  ', role: 'office' };
+test('registration accepts a bounded display name and selected demo role', () => {
+  const input = { email: 'demo@example.invalid', password: 'synthetic-password', displayName: '  Demo Student A  ', role: 'office', registrationId: '001-TEST' };
   const parsed = registrationInput.parse(input);
   assert.equal(parsed.displayName, 'Demo Student A');
-  assert.equal('role' in parsed, false);
+  assert.equal(parsed.role, 'office');
   assert.equal(registrationInput.safeParse({ ...input, displayName: '  ' }).success, false);
   assert.equal(registrationInput.safeParse({ ...input, displayName: 'a'.repeat(61) }).success, false);
 });

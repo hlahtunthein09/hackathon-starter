@@ -1,7 +1,16 @@
 import Link from 'next/link';
-import { ActionForm } from '@/components/campusfix/action-form';
-import { authenticate } from '@/features/campusfix/actions';
+import { SignUpForm } from '@/components/campusfix/sign-up-form';
+import { getContext } from '@/features/campusfix/data';
+import { redirect } from 'next/navigation';
 export const metadata = { title: 'Create an account | KBU CampusFix' };
-export default function Page() {
-  return <><h1>Join your campus community</h1><p className="auth-intro">Create a student account for the controlled demo. Use a fictional display name.</p><ActionForm action={authenticate} label="Register student account"><input type="hidden" name="mode" value="signup"/><label htmlFor="signup-name">Demo display name<input id="signup-name" name="displayName" autoComplete="nickname" required minLength={1} maxLength={60}/></label><label htmlFor="signup-email">Email<input id="signup-email" type="email" name="email" autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={254}/></label><label htmlFor="signup-password">Password<input id="signup-password" type="password" name="password" autoComplete="new-password" required minLength={8} maxLength={128} aria-describedby="password-guidance"/></label><p className="muted" id="password-guidance">Use 8–128 characters.</p></ActionForm><p className="auth-switch">Already have an account? <Link href="/auth/login">Sign in</Link></p><div className="auth-guidance"><strong>Your student community account</strong><p>Student access includes reporting issues, supporting reports and a role-relevant feed. Teacher, staff and office accounts are provided separately; registration does not grant those roles.</p></div></>;
+export default async function Page() {
+  const { viewer, signedIn } = await getContext();
+  if (signedIn) redirect(viewer?.registrationPending ? '/auth/complete-registration' : '/account');
+  return <>
+    <h1>Join your campus community</h1>
+    <p className="auth-intro">Create an account for the controlled demo. Use a fictional display name.</p>
+    <SignUpForm/>
+    <p className="auth-switch">Already have an account? <Link href="/auth/login">Sign in</Link></p>
+    <div className="auth-guidance"><strong>Controlled demo access</strong><p>Roles and responsibilities are self-declared, not institutionally verified. Independent review access remains separate.</p></div>
+  </>;
 }
