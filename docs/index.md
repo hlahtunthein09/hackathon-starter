@@ -307,3 +307,9 @@ A preflight `supabase db push --dry-run` omitted `--remote` and failed to connec
 Skill used: **Modern Web Guidance**, cached version 1.0.4, telemetry disabled; `npx.cmd --offline modern-web-guidance@1.0.4 search 'accessible select controls' --skill-version 2026_12_03-43a3eefc`, then `retrieve forms`. Applied native labeled radios, descriptions, explicit GET filter submission and existing pending/error states. CLI retrieval succeeded. No new dependency or visual redesign. Gemini/Emil/Break UI reserved for Pass 03B.
 
 Remaining limits: hands-on visual and hosted verification NOT_RUN; existing inaccessible abandoned Storage objects and server-attestation limitations remain as previously documented. No new observed functional blocker. No new accounts, approval/role changes, Auth configuration, physical deletion, emergency/SLA/notification features or automatic priority escalation. Recommend FUNCTIONAL_FREEZE after PO acceptance; do not auto-start Pass 03B/deployment.
+
+### Priority extension verified publication — 15:16 Thailand
+
+- Tested implementation revision **`9068343f8c06934b40a3ca3dd8dec3593cb483a9`** committed and pushed directly to main. Local HEAD and remote main matched exactly; working tree clean before this documentation-only addendum. Final documentation publication revision is in the handoff/Git history.
+- Approximately **12 minutes** elapsed from 15:04; completed inside the 10–15 minute target. Earlier progress anticipated an overrun during tests, but the measured checkpoint did not require a timebox adjustment. Approximately **1h44** remains until 17:00.
+- **READY_FOR_REVIEW**; recommend **FUNCTIONAL_FREEZE** after PO acceptance. No remaining observed functional blocker in the executed checks. Manual visual and hosted verification remain NOT_RUN. Pass 03B and deployment not started.

@@ -12,7 +12,7 @@ This document consolidates the implemented passes. Times are approximate Thailan
 | Pass 01: live integration | Approximately 12:19–12:34 | Applied domain schema, seven synthetic accounts, real P0 persistence and authorization | READY_FOR_REVIEW; subsequently accepted by PO | `405d318` |
 | Pass 02: completion | Approximately 12:56–13:48 | Discovery, owner management, real image uploads, community content and social-platform interface | READY_FOR_REVIEW; subsequently accepted by PO | `99886e4` |
 | Pass 03A: functional stabilization | Approximately 13:55–14:19 | 3 MiB upload boundaries, registration verification, stale-review fix and full affected regressions | READY_FOR_REVIEW; independent PASS_WITH_NON_BLOCKING_NOTES subsequently accepted by PO | `d122d07` |
-| Pass 03A: bounded priority extension | Approximately 15:04–15:15 | Reporter priority, discovery/edit/image integration, two review fixes | READY_FOR_REVIEW; integrated extension awaiting PO acceptance | Publication recorded below |
+| Pass 03A: bounded priority extension | Approximately 15:04–15:16 | Reporter priority, discovery/edit/image integration, two review fixes | READY_FOR_REVIEW; integrated extension awaiting PO acceptance | `9068343` (implementation; documentation addendum follows) |
 | Pass 03B: visual acceptance | NOT_RUN | Reserved for a separate PO-directed brief | Not started or authorized in the recorded checkpoint | — |
 | Deployment and hosted demo verification | NOT_RUN | Hosted upload/Auth/demo checks and rehearsal | Not started or authorized in the recorded checkpoint | — |
 
@@ -144,3 +144,7 @@ Disposition: **READY_FOR_REVIEW**. Recommend **FUNCTIONAL_FREEZE** after PO acce
 - Credentials and detailed private evidence remain ignored locally; this record contains no account passwords or tokens.
 
 Next gate: PO acceptance of the integrated Pass 03A priority extension, followed by a separate Pass 03B brief and later deployment authorization. No subsequent pass is implied by this documentation update.
+
+## Priority extension publication
+
+Tested implementation **`9068343f8c06934b40a3ca3dd8dec3593cb483a9`** pushed directly to main and matched remote main exactly; clean working tree verified before this documentation addendum. Final publication revision is recorded in the handoff/Git history. Elapsed approximately **12 minutes**, 15:04–15:16 Thailand, within the bounded target. **READY_FOR_REVIEW**; FUNCTIONAL_FREEZE recommended after PO acceptance. Pass 03B/deployment remain pending.
