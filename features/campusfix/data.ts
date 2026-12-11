@@ -1,6 +1,7 @@
 import 'server-only';
 import { createClient } from '@/lib/supabase/server';
-import { parsePostCard, viewerSchema, privateNotesSchema, type Viewer, type PostCard } from './contracts';
+import { parsePostCard, privateNotesSchema, type PostCard } from './contracts';
+import { loadMembership, type MembershipContext } from './membership';
 import type { DiscoveryFilters } from './discovery';
 import { z } from 'zod';
 
@@ -22,14 +23,10 @@ export async function getPrivateNotes(id: string) {
     return { notes: data ? privateNotesSchema.parse(data) : null, error: null };
   } catch { return { notes: null, error: 'Private review details are unavailable.' }; }
 }
-export async function getContext(): Promise<{ signedIn: boolean; viewer: Viewer | null; error: string | null }> {
+export async function getContext(): Promise<MembershipContext> {
   try {
     const client = await createClient();
-    const { data, error } = await client.auth.getClaims();
-    if (error || !data?.claims.sub) return { signedIn: false, viewer: null, error: null };
-    const result = await client.rpc('campusfix_viewer');
-    if (result.error) return { signedIn: true, viewer: null, error: 'Demo membership is not available yet.' };
-    return { signedIn: true, viewer: result.data ? viewerSchema.parse(result.data) : null, error: null };
+    return await loadMembership(client);
   } catch {
     return { signedIn: false, viewer: null, error: 'The campus service is unavailable. Please try again.' };
   }

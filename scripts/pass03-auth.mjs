@@ -1,11 +1,12 @@
 import {assertUnapproved} from './assert-unapproved.mjs';
-// Authorized one-account real registration test; account stays unapproved and is never deleted.
+// Historical only: requires the pre-enrollment schema, not the current application.
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {randomBytes} from 'node:crypto';
 import {createServerClient} from '@supabase/ssr';
 import {createClient} from '@supabase/supabase-js';
 const ref='hzjxeltklxfbgdlkspqz',url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,base='http://localhost:3000';
+if (!process.argv.includes('--historical-pre-enrollment-schema')) throw new Error('STALE: this suite expects unapproved Student signup and cannot verify role/ID registration. Do not run against the current schema.');
 if(!process.argv.includes('--authorized')||new URL(url).hostname!==`${ref}.supabase.co`)throw new Error('Exact authorized target required');
 const file='.env.campusfix-registration.json';let actor;
 try{actor=JSON.parse(await readFile(file,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;actor={projectRef:ref,email:'campusfix-registration-pass03a@example.invalid',password:randomBytes(24).toString('base64url')};await writeFile(file,JSON.stringify(actor),{mode:0o600});}

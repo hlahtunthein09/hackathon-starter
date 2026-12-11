@@ -2,6 +2,18 @@
 v1.0 | 2026-12-11 | Team Warriors | Challenge: Life at KBU
 Status: Pass 01/02 accepted; PO accepted the independent Pass 03A PASS_WITH_NON_BLOCKING_NOTES verdict and authorized the bounded priority extension before FUNCTIONAL_FREEZE. Remote mutations require a separately approved exact batch. Read AGENTS.md, DESIGN.md and implementation-plan.md. Research provenance and PD-01–11: research.md.
 
+## Current override: role and ID registration (11 December 2026)
+
+PO-approved local account-state correction: distinguish guest, active membership, incomplete registration, inactive membership and unavailable account service. Do not describe inactive/unknown accounts as waiting in a manual approval queue. Existing inactive users go to Account after login; incomplete new users go to registration completion. No new activation rights or changes to legacy/disabled accounts. Provisioning must verify the responsibility-registration schema before privileged key retrieval or account/member mutations. Hosted migrations and legacy-account recovery remain separately authorized work.
+
+Responsibility extension approved in chat: Teacher gets campus-wide academic support for independently reviewed, published academic feedback; Office gets campus-wide Student Affairs (existing `student-office` service); Staff selects one of dorm maintenance, dorm management, IT or campus facilities. Dorm services require a demo dorm building; facilities requires a University location; IT is explicitly campus-wide because campus IT reports can omit location. Student has no responder assignment. This supersedes the earlier no-service-assignment signup rule below for NEW registrations only. Exactly one initial responsibility for each non-student; existing accounts/assignments unchanged. No department/course model, confidential access, review capability, account self-promotion or migration application authorized.
+
+PO authorized local implementation on `feature/role-id-registration` and explicitly selected immediate activation of Student, Teacher, Staff or Office for this controlled demo. This supersedes the historical student-only/provisioned-role onboarding below, not the separate service/reviewer assignment rules. This is self-declared demo membership, not verified institutional identity.
+
+Signup requires display name, email/password, role, and the corresponding student/teacher/staff/school registration ID. ID is registration-only, private, never Auth metadata, viewer/feed/post data, or an authorization key. Implementation choice: trimmed, case-sensitive text of 1-64 characters, no internal whitespace/control characters, unique within each role; leading zeros preserved. Use fictional IDs in this demo.
+
+New accounts remain inactive until authenticated registration completion atomically stores ID and activates the selected role. Interrupted signup/email confirmation resumes at completion after login. Existing accounts and disabled memberships are unchanged and cannot self-promote through completion. Staff/Office selection grants no service scopes or independent-review assignments. Local additive migration only; hosted changes require verified target/history and separate approval. No history rewrite, commit, push or deployment authorized.
+
 ## 1. Outcome and scope
 A real, responsive role-based campus social platform where users report categorized issues, find relevant posts, support issues, receive responsible-staff updates, confirm resolution and discover targeted announcements. Public safe content is readable by guests. Sensitive complaints are restricted. Not a university-operated system or emergency service.
 

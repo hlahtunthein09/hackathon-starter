@@ -20,8 +20,9 @@ export function Composer({ role, initialType = 'issue' }: { role: typeof roles[n
   return <div className="form-panel">
     <p className="form-intro">A clear report helps the right people understand the problem and respond.</p>
     {role !== 'student' && <label htmlFor="post-type">What would you like to share?<select id="post-type" value={type} onChange={event => { setType(event.target.value); clearImage(); }}><option value="issue">Issue report</option><option value="announcement">Public announcement</option></select></label>}
-    <ActionForm key={type} action={createPost} label={type === 'issue' ? 'Submit issue' : 'Publish announcement'} pendingLabel={preview ? 'Validating and uploading…' : 'Saving…'}>
+    <ActionForm key={type} action={createPost} preserveValues label={type === 'issue' ? 'Submit issue' : 'Publish announcement'} pendingLabel={preview ? 'Validating and uploading…' : 'Saving…'}>
       <input type="hidden" name="type" value={type}/>
+      <input type="hidden" name="imageExpected" value={preview ? 'true' : 'false'}/>
       {type === 'issue' ? <div className="form-section">
         <h2>What is the problem?</h2>
         <label htmlFor="post-category">Category<select id="post-category" name="category" value={category} onChange={event => { setCategory(event.target.value); clearImage(); }}>{['Dormitory', 'University'].map(group => <optgroup key={group} label={group}>{categories.filter(c => c[1] === group).map(c => <option key={c[0]} value={c[0]}>{c[2]}</option>)}</optgroup>)}</select></label>

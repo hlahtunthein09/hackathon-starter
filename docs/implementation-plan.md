@@ -2,7 +2,27 @@
 2026-12-11 | Proposed compressed event plan | PO approval required before each pass and remote write.
 Read AGENTS.md and project-spec.md. Keep original engineering principles; event-specific timeboxes below replace the original 8h schedule only after PO approval. No per-feature ExecPlans or repeated approval loops.
 
-## Current execution override — Pass 03B resume
+## Current execution override: corrected demo release
+
+PO accepted the normal-commit release approach after the amend discussion. Preserve original `598c395` on `backup/demo-598c395`, commit the reviewed fixes normally on `feature/role-id-registration`, and verify the Vercel candidate before updating production. No amend, backdating or force push. Target repository `hlahtunthein09/hackathon-starter`; PO supplied live URL `https://hackathon-starter-lake.vercel.app/`. Coordinate the matching application deployment with only the two reviewed role/ID and responsibility migrations on `hackathon` / `hzjxeltklxfbgdlkspqz`, then run bounded synthetic signup/permission/image acceptance checks. Do not mutate the database while the application release is unavailable. Existing accounts and curated demo data remain unchanged; no broad cleanup or approval updates. Latest CLI identity/history preflight passed; the earlier identity blocker below is historical. Record each actual release result and limitation in the index. Stop if target, deployment or history differs from expectations.
+
+## Current execution override: role and ID registration
+
+PO approved three local follow-ups: distinguish guest/active/incomplete/inactive/unavailable account states with honest recovery links; preflight the provisioning schema before any privileged key retrieval or Auth/member mutation; cover legacy inactive accounts, unavailable membership/schema and completion retries with named failure cases. No migration application or existing-account activation. Use shared state interpretation across Account, Feed, shell, create-post and action errors; preserve all role/reviewer authorization. Verify real entry-point wiring with isolated dependencies and label that evidence separately from live database behavior.
+
+Approved next slice: responsibilities, local only on the same branch. Reuse `service_assignments` and category routing; Teacher campus-wide academic support, Office campus-wide Student Affairs, Staff service/building selection. Steps: failing role/scope and orchestration tests; an additive migration replacing registration completion with atomic ID/role/assignment persistence and strict retry checks; extend teacher response eligibility without private access; signup/completion UI, account assignment summary and unassigned Relevant Feed feedback; full check plus authorized localhost Playwright checks and one bounded read-only review. Do not apply either pending migration. Preserve old accounts and independently managed reviewer/service assignments.
+
+Local feature branch `feature/role-id-registration`, based on `598c395549c300d01fb0ff256edd6ba625940af3`. PO approved immediate selected-role activation for the controlled demo. One source/migration owner; no unrelated upload/feed redesign or per-feature approval loop.
+
+1. Add failing contract/flow checks for four roles, required private ID, pending signup, retry and safe failures.
+2. Add a private ID table and authenticated atomic completion RPC; preserve existing memberships, assignments and applied migrations. Gate signup on the new schema being available.
+3. Add role/ID fields, completion page and pending-login routing using existing auth UI. Keep ID out of Auth metadata and all safe DTOs.
+4. Run lint, typecheck, native tests, build and local HTTP checks. Review registration authorization/privacy once. Real DB/Auth and manual visual evidence remain separate from mocks/static checks.
+5. Record local readiness and exact hosted blockers. Do not apply, commit, merge, amend, push or deploy.
+
+Hosted blocker: CLI account differs from expected account `hlahtuntheinbatman12@gmail.com`; expected `hackathon` / `hzjxeltklxfbgdlkspqz` is absent from the CLI project inventory. Do not relink or change login to bypass this. Regenerate database types after the approved migration; an explicitly labeled local contract may describe new RPCs meanwhile.
+
+## Historical execution override — Pass 03B resume
 
 PO accepted FUNCTIONAL_FREEZE and authorized the comprehensive UI pass, normal commits/pushes to main, and later a narrow localhost read-only browser exception. Interrupted working-tree work was recovered and completed at implementation `44bb325e9708efc9cde6e2feb133aa83d4107990`. Verification and remaining limits are in `docs/pass03b-ui-checkpoint.md` and the current index. Status READY_FOR_REVIEW. No schema/hosted mutations, new features or deployment authorized by this pass; do not auto-advance. Earlier overrides below remain historical.
 

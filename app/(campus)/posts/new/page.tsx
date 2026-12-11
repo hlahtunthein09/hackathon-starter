@@ -1,8 +1,9 @@
-import Link from 'next/link';
+import { AccountAccessNotice } from '@/components/campusfix/account-access-notice';
 import { Composer } from '@/components/campusfix/composer';
 import { getContext } from '@/features/campusfix/data';
 export const metadata = { title: 'Create a post | KBU CampusFix' };
 export default async function Page({searchParams}:{searchParams:Promise<{type?:string}>}) {
-  const { viewer } = await getContext();
-  return <><h1>Create a post</h1>{viewer?.approved ? <Composer role={viewer.role} initialType={(await searchParams).type} /> : <p className="notice">Sign in with an operator-approved demo account to post. <Link href="/auth/login">Sign in</Link></p>}</>;
+  const context = await getContext();
+  const { viewer } = context;
+  return <><h1>Create a post</h1>{viewer?.approved ? <Composer role={viewer.role} initialType={(await searchParams).type} /> : <AccountAccessNotice context={context}/>}</>;
 }
