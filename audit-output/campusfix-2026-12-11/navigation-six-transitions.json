@@ -1,0 +1,140 @@
+[
+  {
+    "path": "/relevant",
+    "elapsedMs": 3313.400000002235,
+    "events": [
+      {
+        "ms": 1965.9000000022352,
+        "loading": true,
+        "shell": false
+      },
+      {
+        "ms": 3184.5,
+        "loading": false,
+        "shell": true
+      }
+    ],
+    "resources": [
+      {
+        "path": "/relevant",
+        "duration": 1317.4000000022352,
+        "initiator": "fetch"
+      }
+    ]
+  },
+  {
+    "path": "/announcements",
+    "elapsedMs": 3028.099999997765,
+    "events": [
+      {
+        "ms": 1686.199999999255,
+        "loading": true,
+        "shell": false
+      },
+      {
+        "ms": 2766.099999997765,
+        "loading": false,
+        "shell": true
+      }
+    ],
+    "resources": [
+      {
+        "path": "/announcements",
+        "duration": 1261.6000000014901,
+        "initiator": "fetch"
+      }
+    ]
+  },
+  {
+    "path": "/",
+    "elapsedMs": 2938.5,
+    "events": [
+      {
+        "ms": 1558.9000000022352,
+        "loading": true,
+        "shell": false
+      },
+      {
+        "ms": 2726.900000002235,
+        "loading": false,
+        "shell": true
+      }
+    ],
+    "resources": [
+      {
+        "path": "/",
+        "duration": 1194.300000000745,
+        "initiator": "fetch"
+      }
+    ]
+  },
+  {
+    "path": "/relevant",
+    "elapsedMs": 2901.800000000745,
+    "events": [
+      {
+        "ms": 1549.8999999985099,
+        "loading": true,
+        "shell": false
+      },
+      {
+        "ms": 2859.800000000745,
+        "loading": false,
+        "shell": true
+      }
+    ],
+    "resources": [
+      {
+        "path": "/relevant",
+        "duration": 1212.5,
+        "initiator": "fetch"
+      }
+    ]
+  },
+  {
+    "path": "/announcements",
+    "elapsedMs": 3036.300000000745,
+    "events": [
+      {
+        "ms": 1695.199999999255,
+        "loading": true,
+        "shell": false
+      },
+      {
+        "ms": 2817.89999999851,
+        "loading": false,
+        "shell": true
+      }
+    ],
+    "resources": [
+      {
+        "path": "/announcements",
+        "duration": 1071.5,
+        "initiator": "fetch"
+      }
+    ]
+  },
+  {
+    "path": "/",
+    "elapsedMs": 3186,
+    "events": [
+      {
+        "ms": 1809.2000000029802,
+        "loading": true,
+        "shell": false
+      },
+      {
+        "ms": 3091.10000000149,
+        "loading": false,
+        "shell": true
+      }
+    ],
+    "resources": [
+      {
+        "path": "/",
+        "duration": 1339.0999999977648,
+        "initiator": "fetch"
+      }
+    ]
+  }
+]

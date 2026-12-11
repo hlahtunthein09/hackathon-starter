@@ -1,0 +1,11 @@
+{
+  "route": "/announcements",
+  "viewport": [
+    390,
+    844
+  ],
+  "announcementCount": 4,
+  "priorityControl": false,
+  "typeControl": false,
+  "sort": "latest"
+}

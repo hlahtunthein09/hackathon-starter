@@ -1,0 +1,24 @@
+{
+  "route": "/relevant",
+  "timing": {
+    "start": 2753.60000000149,
+    "events": [
+      {
+        "ms": 167.10000000149012,
+        "loading": true,
+        "shell": false
+      },
+      {
+        "ms": 1168.300000000745,
+        "loading": false,
+        "shell": true
+      }
+    ]
+  },
+  "resourceDurations": [
+    {
+      "route": "/relevant",
+      "ms": 1073
+    }
+  ]
+}

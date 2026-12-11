@@ -1,0 +1,16 @@
+{
+  "route": "/",
+  "viewport": [
+    390,
+    844
+  ],
+  "role": "student owner",
+  "status": "resolved",
+  "actions": [
+    "Filter & sort",
+    "Flag post",
+    "Withdraw post",
+    "Reopen this issue"
+  ],
+  "priorityLabelCount": 2
+}

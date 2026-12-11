@@ -1,0 +1,62 @@
+[
+  {
+    "path": "app\\globals.css",
+    "sha256": "B44F85B429452EC371F51C3BFC481242072DB2A7450C746A19BCD558C34FA2FE"
+  },
+  {
+    "path": "app\\layout.tsx",
+    "sha256": "39EC95496827466BE97A0D9B1843C8BF0B85031ED2175650D8A1C8482995AECD"
+  },
+  {
+    "path": "app\\loading.tsx",
+    "sha256": "21B612F7734081FB7D19AC27FC5502B73386A7ABAF1CFEB43241ABA08D9A7112"
+  },
+  {
+    "path": "components\\campusfix\\shell.tsx",
+    "sha256": "37DAB454E72C3BC9410C3B754285BE1F03E54354BFB0455ACF945868E9942D4E"
+  },
+  {
+    "path": "components\\campusfix\\navigation.tsx",
+    "sha256": "EA8A871D85495051682AA02D5A1C35D3ED10F8FF65ACE935F0DCCF6B3D2F8D65"
+  },
+  {
+    "path": "components\\campusfix\\feed.tsx",
+    "sha256": "B6B0307F119C9EC9AFAE8931A8DC292EEED633EB46B7C8934EE61EA629D140F4"
+  },
+  {
+    "path": "components\\campusfix\\discovery-form.tsx",
+    "sha256": "857BBB76BDB0D10BF072248C2B2B9C46C7B61766CB223F707628F5FA02299626"
+  },
+  {
+    "path": "components\\campusfix\\composer.tsx",
+    "sha256": "BADA71C8DF74DE26E4FDF3E20CAF5A85A26E11DF535A5F5A46B9DF615770AE25"
+  },
+  {
+    "path": "components\\campusfix\\priority-field.tsx",
+    "sha256": "9FDD42A4FB9E2991AF5559673AE07F2B90762416453DB976DB5509F2986689D4"
+  },
+  {
+    "path": "components\\campusfix\\post-card.tsx",
+    "sha256": "F4C61B3B53AD5253EC163EC5053683D5C5BCCD0419159A9D6E448DDF50A1F94D"
+  },
+  {
+    "path": "components\\campusfix\\action-form.tsx",
+    "sha256": "314841FCD344F2B72414195BC26CFEBF0C748E2A697590E0D6ADF13934CB5CC2"
+  },
+  {
+    "path": "features\\campusfix\\data.ts",
+    "sha256": "08AC7F34BB88E7775F63B508BF94AD4893C2483DE3498AD19960DC22071DCAB2"
+  },
+  {
+    "path": "features\\campusfix\\actions.ts",
+    "sha256": "35F4D02620DEDA125171C9D9B5AC40A24F3731E238D86C83C79F981A399E4C80"
+  },
+  {
+    "path": "next.config.ts",
+    "sha256": "052721FBCBA177A41C4BED797BEABC37CBF17826914A08E14405078DD4DCF673"
+  },
+  {
+    "path": "AGENTS.md",
+    "sha256": "CBB59D07D05BC47DAA05145D7C9E5539F55D8E7E0339A5F0BC7E5CE7DAAB5B41"
+  }
+]

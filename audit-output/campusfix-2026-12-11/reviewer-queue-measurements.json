@@ -1,0 +1,10 @@
+{
+  "route": "/moderation",
+  "viewport": [
+    768,
+    1024
+  ],
+  "role": "independent reviewer",
+  "queueCount": 0,
+  "empty": "No posts match just yet.Try a different search or broaden your filters.Clear filters"
+}

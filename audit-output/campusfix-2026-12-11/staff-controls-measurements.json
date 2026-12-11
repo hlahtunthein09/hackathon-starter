@@ -1,0 +1,11 @@
+{
+  "role": "staff",
+  "route": "/relevant",
+  "cards": 6,
+  "respondCount": 2,
+  "responseOptions": [
+    "Acknowledge and mark In Progress",
+    "Add response"
+  ],
+  "resolvedActions": 0
+}

@@ -1,0 +1,14 @@
+{
+  "reduced": true,
+  "transitions": [
+    {
+      "duration": "0s",
+      "animation": "none"
+    },
+    {
+      "duration": "0s",
+      "animation": "none"
+    }
+  ],
+  "lang": "en"
+}

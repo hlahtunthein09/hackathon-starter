@@ -1,0 +1,25 @@
+{
+  "route": "/posts/new",
+  "width": 390,
+  "height": 844,
+  "scroll": 350.3999938964844,
+  "ready": "complete",
+  "radio": [
+    {
+      "value": "low",
+      "w": 222.4499969482422,
+      "h": 44
+    },
+    {
+      "value": "medium",
+      "w": 159.3249969482422,
+      "h": 44
+    },
+    {
+      "value": "high",
+      "w": 207.6875,
+      "h": 44
+    }
+  ],
+  "nav": null
+}

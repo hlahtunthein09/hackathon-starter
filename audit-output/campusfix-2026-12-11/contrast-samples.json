@@ -1,0 +1,332 @@
+[
+  {
+    "selector": "demo-indicator",
+    "font": "13px",
+    "foreground": "rgb(116, 103, 91)",
+    "background": [
+      245,
+      242,
+      237
+    ],
+    "ratio": 4.91
+  },
+  {
+    "selector": "guest-welcome",
+    "font": "14px",
+    "foreground": "rgb(113, 101, 92)",
+    "background": [
+      245,
+      242,
+      237
+    ],
+    "ratio": 5.06
+  },
+  {
+    "selector": "SUMMARY",
+    "font": "13px",
+    "foreground": "rgb(113, 102, 92)",
+    "background": [
+      245,
+      242,
+      237
+    ],
+    "ratio": 5.01
+  },
+  {
+    "selector": "author-role",
+    "font": "13px",
+    "foreground": "rgb(119, 109, 98)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 5.06
+  },
+  {
+    "selector": "post-meta",
+    "font": "13px",
+    "foreground": "rgb(120, 110, 100)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 4.98
+  },
+  {
+    "selector": "post-body",
+    "font": "14px",
+    "foreground": "rgb(68, 60, 53)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 10.81
+  },
+  {
+    "selector": "author-role",
+    "font": "13px",
+    "foreground": "rgb(119, 109, 98)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 5.06
+  },
+  {
+    "selector": "post-meta",
+    "font": "13px",
+    "foreground": "rgb(120, 110, 100)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 4.98
+  },
+  {
+    "selector": "post-body",
+    "font": "14px",
+    "foreground": "rgb(68, 60, 53)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 10.81
+  },
+  {
+    "selector": "author-role",
+    "font": "13px",
+    "foreground": "rgb(119, 109, 98)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 5.06
+  },
+  {
+    "selector": "post-meta",
+    "font": "13px",
+    "foreground": "rgb(120, 110, 100)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 4.98
+  },
+  {
+    "selector": "post-body",
+    "font": "14px",
+    "foreground": "rgb(68, 60, 53)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 10.81
+  },
+  {
+    "selector": "author-role",
+    "font": "13px",
+    "foreground": "rgb(119, 109, 98)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 5.06
+  },
+  {
+    "selector": "post-meta",
+    "font": "13px",
+    "foreground": "rgb(120, 110, 100)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 4.98
+  },
+  {
+    "selector": "post-body",
+    "font": "14px",
+    "foreground": "rgb(68, 60, 53)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 10.81
+  },
+  {
+    "selector": "author-role",
+    "font": "13px",
+    "foreground": "rgb(119, 109, 98)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 5.06
+  },
+  {
+    "selector": "post-meta",
+    "font": "13px",
+    "foreground": "rgb(120, 110, 100)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 4.98
+  },
+  {
+    "selector": "status-label status-open",
+    "font": "12px",
+    "foreground": "rgb(34, 30, 27)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 16.54
+  },
+  {
+    "selector": "reported-priority priority-low",
+    "font": "13px",
+    "foreground": "rgb(85, 81, 76)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.87
+  },
+  {
+    "selector": "post-body",
+    "font": "14px",
+    "foreground": "rgb(83, 74, 67)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 8.65
+  },
+  {
+    "selector": "author-role",
+    "font": "13px",
+    "foreground": "rgb(119, 109, 98)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 5.06
+  },
+  {
+    "selector": "post-meta",
+    "font": "13px",
+    "foreground": "rgb(120, 110, 100)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 4.98
+  },
+  {
+    "selector": "status-label status-open",
+    "font": "12px",
+    "foreground": "rgb(34, 30, 27)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 16.54
+  },
+  {
+    "selector": "reported-priority priority-medium",
+    "font": "13px",
+    "foreground": "rgb(133, 86, 0)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 6.31
+  },
+  {
+    "selector": "post-body",
+    "font": "14px",
+    "foreground": "rgb(83, 74, 67)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 8.65
+  },
+  {
+    "selector": "author-role",
+    "font": "13px",
+    "foreground": "rgb(119, 109, 98)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 5.06
+  },
+  {
+    "selector": "post-meta",
+    "font": "13px",
+    "foreground": "rgb(120, 110, 100)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 4.98
+  },
+  {
+    "selector": "status-label status-open",
+    "font": "12px",
+    "foreground": "rgb(34, 30, 27)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 16.54
+  },
+  {
+    "selector": "reported-priority priority-low",
+    "font": "13px",
+    "foreground": "rgb(85, 81, 76)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 7.87
+  },
+  {
+    "selector": "post-body",
+    "font": "14px",
+    "foreground": "rgb(83, 74, 67)",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "ratio": 8.65
+  }
+]
