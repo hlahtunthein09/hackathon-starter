@@ -239,7 +239,10 @@ begin
  if not campusfix.is_member() then raise exception 'Membership required' using errcode='42501'; end if;
  select * into strict p from campusfix.posts where id=p_id for update;
  if p.visibility<>'public' or p.moderation<>'published' then raise exception 'Flag denied' using errcode='42501'; end if;
- insert into campusfix.flags(post_id,user_id,reason) values(p_id,auth.uid(),p_reason) on conflict do nothing;
+ -- An active flag is idempotent; a dismissed flag may be raised again for later concerns.
+ insert into campusfix.flags(post_id,user_id,reason) values(p_id,auth.uid(),p_reason)
+ on conflict(post_id,user_id) do update set reason=excluded.reason,dismissed=false,created_at=now()
+ where campusfix.flags.dismissed;
 end $$;
 
 create function public.campusfix_moderate(p_id uuid,p_action text,p_reason text) returns void language plpgsql security definer set search_path='' as $$

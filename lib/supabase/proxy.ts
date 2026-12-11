@@ -1,14 +1,15 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getPublicConfig } from "./config";
+import type { Database } from './database.types';
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
   const config = getPublicConfig();
-  // Only public scaffold routes exist before setup; protected actions must fail closed.
+  // Protected actions fail closed; proxy refresh alone does not authorize access.
   if (!config) return response;
 
-  const supabase = createServerClient(config.url, config.key, {
+  const supabase = createServerClient<Database>(config.url, config.key, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(values, headers) {

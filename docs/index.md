@@ -1,12 +1,12 @@
 # CampusFix — Execution index
-2026-12-11 | Team Warriors | Current checkpoint: RESEARCH / PRODUCT DEFINITION
-Current status: PARTIAL — local Pass 01 checkpoint reached; live integration blocked. Remote writes remain unauthorized. Supersedes historical pending-pass statements below; historical evidence retained. Pass 02 not authorized.
+2026-12-11 | Team Warriors | Current checkpoint: PASS 01 LIVE INTEGRATION
+Current status: READY_FOR_REVIEW — authorized live integration verified; awaiting PO Pass 01 acceptance. Manual visual checks and deployment NOT_RUN. Pass 02 is not authorized. Historical pending-pass/blocked evidence below is retained and superseded by the latest checkpoint.
 
 ## Canonical references
 - [research.md](research.md): evidence, source URLs, PD-01–11.
 - [project-spec.md](project-spec.md): scope, proposed contracts/architecture, AC01–10.
 - [implementation-plan.md](implementation-plan.md): proposed compressed three-pass timeboxes and lanes.
-- ../AGENTS.md, ../CLAUDE.md: unchanged shared governance; ../DESIGN.md: unfilled template, minimum design contract requires PO approval.
+- ../AGENTS.md, ../CLAUDE.md: unchanged shared governance; ../DESIGN.md: minimum neutral responsive feed contract approved in kickoff chat; remaining template fields not finalized.
 - [Pre-event evidence archive](pre-event-index.md): retain original index from starter before replacing it with this file. Do not erase original history.
 
 ## Current evidence
@@ -105,3 +105,54 @@ Status: **PARTIAL**. Approximately 18 minutes since this implementation session 
 ### Pass 01 publication authorization
 
 PO explicitly authorized committing and pushing this Pass 01 in chat. Publish on `campusfix/pass01-review` to the existing `hlahtunthein09/hackathon-starter` repository for review. This supersedes the earlier Git prohibition for this publication only. Source manifest remains identical to the tested checkpoint; credential-pattern and exact local environment-value scan found no matches across the 31 candidate files before this evidence-only addition. Database migration/account provisioning, deployment and Pass 02 remain unauthorized. Overall status remains PARTIAL; publishing code does not establish live integration.
+
+## Pass 01 live acceptance checkpoint — 2026-12-11, 12:34 Thailand
+
+Status: **READY_FOR_REVIEW**, not PO acceptance. Continuation started approximately 12:19; elapsed approximately 15 minutes, total implementation-session wall time approximately 52 minutes since 11:42 (includes handoff pauses). Approximately 4h26 remain to confirmed 17:00 submission. Event-start time and organizer starter permission remain unconfirmed by the agent. No Pass 02 or deployment.
+
+### Authorization and main integration
+
+- PO's attached resume request authorizes this named migration, seven synthetic Auth actors, trusted memberships/assignments, fictional records and real user-scoped tests; no Auth configuration change, reset/repair, unrelated target, real identities or deployment.
+- PO decision: one primary agent continues directly on `main`, with logical commits/pushes for remaining Pass 01; no repeated feature branches/PRs, force-push or history rewrite. Supersedes earlier Git restrictions within this scope.
+- Actual GitHub state: `gh pr list --state open --head campusfix/pass01-review` and all-state query both returned `[]`. There was no PR to merge or PR check/mergeability record to inspect. The previously pushed review branch contained exactly `8665dbac0dd6b9c24b51c80c3db212b2ac7b5c4e`; remote main was `aa092d1`. Integrated that authorized commit with `git merge --ff-only campusfix/pass01-review` on synchronized main, then pushed main to the existing repository. No unexpected changes/conflicts, no history rewrite or protection bypass. Main/remote verified at `8665dba` before continuation edits. Final publication revision follows below/in Git history.
+
+### Applied database and provisioning
+
+- PASS: CLI `3.5.0`, expected existing account `hlahtuntheinbatman12@gmail.com`, linked healthy project `hackathon` / `hzjxeltklxfbgdlkspqz`. Existing authentication/link reused; no login/logout/relink/upgrade.
+- PASS: preflight aggregate query found zero public tables, no `campusfix` schema/RPCs and zero Auth users. History had only remote smoke migration `20261210185806`, with the one expected local domain migration pending. Dry run listed exactly `20261211050000_campusfix.sql`, no seeds or roles.
+- Bounded pre-application correction authorized by requested flag-lifecycle review: active flag duplicates remain idempotent, but a dismissed flag may be re-raised by that same member. Reopens review without deleting decision history. This adjustment was made before the migration's first application; applied file is now frozen.
+- PASS: `supabase db push --remote --yes` applied the named migration successfully to the verified target. Follow-up migration list shows local/remote `20261210185806` and `20261211050000`; final dry run `upToDate:true`, migrations `[]`.
+- PASS: catalog audit: 10 domain tables, all RLS enabled; zero raw table grants to `anon`, `authenticated`, `PUBLIC`; 8 exposed CampusFix RPC definitions, zero PUBLIC execute grants; guest execute is only `campusfix_feed`. Actual HTTP `Accept-Profile: campusfix` requests return `PGRST106`, proving the private schema is not exposed. Audit events persist. No Auth config change made.
+- PASS: generated `Database` types from the applied `public,campusfix` schemas; browser/server/proxy clients parameterized. Fixed generated optional UUID argument usage by omitting undefined `p_id` rather than sending typed null. Runtime safe DTO parsing retained. Initial typecheck caught this mismatch; final checks pass.
+- PASS: seven synthetic accounts created through operator Auth Admin, with credentials saved only to ignored `.env.campusfix-demo.json`. Operator secret captured in script memory, never app code or ordinary-user test client. Trusted assignment SQL approved three student-role accounts (A/B plus separate reviewer capability), one teacher, two staff, one office. Dorm A and unmatched Dorm B scopes are explicit; reviewer assigned dorm-maintenance/academic-office/announcements. Private operator handoff remains local; no passwords/tokens printed or committed.
+
+### Live functional/security evidence
+
+Final `scripts/live-integration.mjs --authorized` ran 12:29:10–12:30:04 Thailand: **13/13 groups PASS**, using publishable key and seven ordinary user sessions only. The preceding complete run also passed; the final run separates the hidden moderation fixture from the public resolved golden issue.
+
+| Check | Status | Evidence |
+|---|---|---|
+| Identity and sessions | PASS | Seven password sign-ins, session restored in new clients, `getUser` verification, cookie-authenticated My Posts HTTP reload twice, logout. No browser automation. |
+| Trusted role / raw access | PASS | User metadata injection cannot elevate Student A; student announcement spoof denied. Actual guest/member raw-schema reads and role PATCH denied. Guest writes/private feed denied. |
+| Posting / anonymous projection | PASS | Real anonymous dorm electrical issue persists under trusted author/role despite forged owner/role input; author sees own, other user does not own it. Public DTO has no actor UUID/email/raw identity fields. Normal synthetic post shows safe display name. Invalid taxonomy, mismatched building and blank content denied by DB. |
+| Stars and concurrency | PASS | 12 concurrent support-set requests from B produce one Star; own state persists; unset/re-set persists. Guest/confidential/hidden/announcement support denied. No supporter identifiers returned. |
+| Routing | PASS | Dorm A maintenance Relevant contains the issue; Dorm B does not, although public Home remains readable. Unmatched staff response denied. |
+| Resolution / provenance | PASS | Assigned staff response and In Progress persist; stale update, cross-owner resolve and staff resolve denied. Owner resolves/reopens/resolves; concurrent resolve produces exactly one success and one `40001`. Public detail HTTP renders resolved status and persisted staff response. |
+| Targeted announcements | PASS | Office student-targeted announcement appears in Student Relevant, absent in Teacher Relevant, public in Home. Teacher academic and staff service publication work; wrong publisher category denied. |
+| Confidential academic feedback | PASS | Author My Posts and independent reviewer access only; guest/B/teacher/staff/unmatched/office denied content/private notes. No Star/flag access; reviewer cannot publish confidential record; keep preserves privacy and author review reason. |
+| Public-intent academic review | PASS | Pending feedback absent publicly until independent safe-content approval; ordinary author review denied. |
+| Flag lifecycle / visibility | PASS | Duplicate active flags idempotent; no auto-hide. Reviewer sees private reasons, keeps/dismisses, same member reflags, item returns to queue, reviewer hides; public readers lose access while owner retains hidden label. Ordinary moderation denied. |
+| Approved membership gate | PASS | Separate real-session test temporarily removes B approval, verifies posting/private-feed denial while public read remains; `finally` restores approved membership and verifies restoration. |
+| Reviewer self-exclusion | PASS | Separately provisioned reviewer creates their own confidential record; assigned review feed excludes it and moderation is denied. Confirms capability-holder self-exclusion, beyond ordinary-user denial. |
+| Null inputs / rollback | PASS | Separate live test rejects null post/support/flag/status/moderation inputs; failed hide with null reason leaves publication/status/count and decision history unchanged. |
+| Local checkpoint | PASS | Final `npm.cmd run check` exit 0: ESLint, typecheck, native tests **10/10**, optimized production build. No dependency upgrades/new libraries. |
+| App-only HTTP smoke | PASS | Existing health/Home script passes after integration. Live session test also checks actual persisted public/private page behavior. |
+| Manual desktop/mobile/keyboard | NOT_RUN | HTTP assertions are not visual evidence. PO/manual review still needed. |
+| Hosted deployment smoke | NOT_RUN | Deployment not authorized; localhost remains port 3000. |
+| Disposable SQL fixture | NOT_RUN | Existing transaction script deliberately not executed against hosted project. Real session/API tests used instead. |
+
+- Independent reviewer: bounded read-only delta review found no critical/important issue or concrete secret leakage. Flag reopening/secret-memory isolation/generated types/private-notes permissions reviewed. Reviewer identified test coverage gaps for unapproved membership, assigned reviewer self-review and null mutations; all subsequently covered by the live assertions above. No repeated review cycle requested.
+- Minor deferred: direct null read-feed mode/offset does not trigger validation guard but does not broaden access. No P1 work added. Synthetic fixtures/intake disclaimers are not institutional role verification or production approval.
+- Skills: existing execution/TDD/verification/review workflow retained; systematic-debugging used for the generated RPC argument type error. No UI redesign or new frontend APIs; previously retrieved form guidance still applies. Context7 remains unavailable from its prior invalid API-key error; installed CLI help/generated types/SDK signatures plus official Supabase admin/type-generation docs used.
+- Evidence handoff: ignored `.env.campusfix-live-evidence.json` contains actual live group results and record IDs. Reproducible opt-in npm scripts and private handoff documented in `supabase/README.md`. These scripts create fictional hosted records; they are intentionally excluded from automatic `npm run check`.
+- Next: PO accepts/rejects Pass 01 and performs manual UI checks; agent stays at this checkpoint. Pass 02, deployment and Auth configuration changes require separate authorization. No remaining observed core integration/security blocker.

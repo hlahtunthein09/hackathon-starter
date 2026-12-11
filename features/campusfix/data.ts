@@ -26,7 +26,7 @@ export async function getContext(): Promise<{ signedIn: boolean; viewer: Viewer 
 export async function getFeed(mode: FeedMode, id?: string, offset = 0): Promise<{ posts: PostCard[]; error: string | null }> {
   try {
     const client = await createClient();
-    const { data, error } = await client.rpc('campusfix_feed', { p_mode: mode, p_id: id ?? null, p_offset: offset });
+    const { data, error } = await client.rpc('campusfix_feed', { p_mode: mode, p_id: id, p_offset: offset });
     if (error) return { posts: [], error: 'The feed is unavailable. Demo database setup or membership may still be pending.' };
     if (!Array.isArray(data)) throw new Error('Invalid feed');
     return { posts: data.map(parsePostCard), error: null };

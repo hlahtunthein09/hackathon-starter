@@ -13,6 +13,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:smoke": "node scripts/http-smoke.mjs",
+    "demo:provision": "node --env-file=.env.local scripts/provision-demo.mjs",
+    "test:live": "node --env-file=.env.local scripts/live-integration.mjs",
+    "test:membership": "node --env-file=.env.local scripts/check-demo-membership.mjs",
+    "test:boundaries": "node --env-file=.env.local scripts/check-rpc-boundaries.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
