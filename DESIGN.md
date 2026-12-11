@@ -1,5 +1,24 @@
 # DESIGN.md — CampusFix visual contract
 
+## Pass 03B approved refinement — 2026-12-11
+
+PO accepted the functional checkpoint and independent audit, authorized FUNCTIONAL_FREEZE and this comprehensive UI pass on main. Deadline confirmed as 18:00 Thailand; implementation target 16:30–17:25, preserving deployment/rehearsal time. No new features or backend contracts.
+
+- **Product:** Help the KBU community report campus problems, support reports and follow responsible staff through owner-confirmed resolution.
+- **Character:** Approachable, dependable, clear.
+- **World:** Campus common spaces and noticeboards; existing KBU logo and photographs, warm off-white surfaces and restrained orange.
+- **Moments:** Useful report photography and a clearly attributed service update with actual progress.
+- **Signature:** Distinct text-backed progress status alongside a single reporter-priority assessment; neither Stars nor priority imply verification.
+- **Composition:** Fluid three-column shell capped at 1536px, 240px navigation, a readable central feed up to 800px and a 300px context rail. Below 1181px the shell uses two columns with 208px navigation; below 741px it retains one feed and accessible bottom destinations. Compact page title replaces duplicate route tabs. Reporting precedes compact Category/Sort controls; secondary filters use one native disclosure.
+- **Type and controls:** Existing system font, 400 body / 500 labels / 600 headings, 13px minimum metadata, 4px spacing rhythm, 44px minimum primary targets. Native 20px radios inside generous labels; explicit accessible shortcut names. Quiet borders, purposeful icons, visible focus, short named-property CSS transitions and reduced-motion support.
+- **Core screens:** Clear content/category/location/priority/photo/privacy sequence; unchanged submitted values and eligibility. Dedicated auth layout with existing identity, direct sign-in, prominent switching and approval guidance. Author/trust/context/content/progress/support/service response have separate visual roles. All allowedActions and confirmation payloads remain authoritative.
+- **Loading:** Shared campus route-group layout with content-level loading, isolated from focused auth routes. No shared auth caching, no cacheComponents change. Verify identity/navigation refresh and no stale route content; retain existing server authorization at every data/action boundary.
+- **Verification:** Existing check command and HTTP smoke, read-only role navigation, and PO-approved narrow localhost browser exception for six-size screenshots, keyboard and local fixtures only. No browser-driven hosted mutations. Stress fixtures remain dev-only and unavailable in production.
+
+Execution sequence: shared foundation/shell/feed; cards/forms/auth; bounded loading and interaction checks; realistic local stress fixtures; final verification and finding dispositions in docs/index.md. One coherent implementation batch, no per-feature approval loops. Gemini, Modern Web Guidance, Emil, Break UI and installed Unslop inform execution within this contract. Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+
+Resume verification: the interrupted changes were recovered from the working tree, not inferred from the stale checkpoint. The PO explicitly renewed the narrow localhost browser-inspection exception in the resume conversation. Guest layouts were captured at all six required sizes; auth at 1440/390/320; local long-text, multilingual, image and reviewer-navigation fixtures at 1440/320. Input borders use `#8e8378` (3.71:1 against white). Shared priority controls retain 20px native radios, keyboard selection and edit preselection. Production guest navigation preserves the same shell. Full authenticated browser transitions and hosted writes are not claimed by this evidence. See `docs/pass03b-ui-checkpoint.md` for exact limits and finding dispositions.
+
 ## Pass 02 approved direction — 2026-12-11
 
 PO's supplied social-feed screenshot and Pass 02 brief supersede the initial neutral contract below. The private v0 project was inaccessible; its screenshot is the reference. This is a campus community application, not a marketing page or dashboard.

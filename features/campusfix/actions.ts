@@ -21,6 +21,7 @@ async function member() {
   return { client, viewer: viewer.data,actorId:String(data.claims.sub) };
 }
 function refreshFeeds() {
+  revalidatePath('/', 'layout');
   for (const path of ['/', '/relevant', '/my-posts', '/moderation', '/posts/[id]']) revalidatePath(path, 'page');
 }
 export async function authenticate(_: ActionState, form: FormData): Promise<ActionState> {
@@ -40,11 +41,13 @@ export async function authenticate(_: ActionState, form: FormData): Promise<Acti
     const { error } = await client.auth.signInWithPassword(input.data);
     if (error) return { error: 'Unable to sign in. Check your email and password.' };
   } catch { return { error: 'Authentication is unavailable. Please try again.' }; }
+  revalidatePath('/', 'layout');
   redirect('/');
 }
 export async function signOut() {
   const client = await createClient();
   await client.auth.signOut();
+  revalidatePath('/', 'layout');
   redirect('/');
 }
 export async function createPost(_: ActionState, form: FormData): Promise<ActionState> {
