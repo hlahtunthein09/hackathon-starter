@@ -1,25 +1,26 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { getContext } from '@/features/campusfix/data';
 import { signOut } from '@/features/campusfix/actions';
+import { Navigation } from './navigation';
+import { ContextSidebar } from './context-sidebar';
+import { LogOut, Plus } from 'lucide-react';
 
 export async function Shell({ children }: { children: ReactNode }) {
   const context = await getContext();
   return <div className="campus-shell">
     <a className="skip-link" href="#content">Skip to content</a>
     <aside className="campus-sidebar">
-      <Link href="/" className="wordmark">KBU CampusFix</Link>
-      <p className="muted">Your voice. Our campus.</p>
-      <nav aria-label="Primary">
-        <Link href="/">Home Feed</Link>
-        {context.signedIn && <><Link href="/relevant">Relevant Feed</Link><Link href="/my-posts">My Posts</Link><Link href="/posts/new">Create a post</Link></>}
-        {context.viewer?.reviewer && <Link href="/moderation">Review queue</Link>}
-        <Link href="/account">{context.signedIn ? 'My account' : 'Sign in'}</Link>
-      </nav>
-      {context.viewer && <p>{context.viewer.displayName}<br /><span className="muted">{context.viewer.role} · {context.viewer.approved ? 'Demo member' : 'Approval pending'}</span></p>}
-      {context.signedIn && <form action={signOut}><button type="submit">Sign out</button></form>}
-      <p className="prototype-note">Controlled prototype · synthetic content only. Not an official KBU service. For emergencies, use existing official channels.</p>
+      <Link href="/" className="wordmark"><Image src="/images/KBU_main_logo_4K.png" alt="" width={40} height={40}/><span>CampusFix</span></Link><p className="campus-identity">Kasem Bundit University</p>
+      <Navigation signedIn={context.signedIn} approved={!!context.viewer?.approved} reviewer={!!context.viewer?.reviewer}/>
+      <div className="sidebar-spacer"/><div className="sidebar-message"><strong>A better campus starts here.</strong><p>Your voice helps make our shared spaces better.</p></div>
+      <div className="account-summary"><span className="avatar">{context.viewer?.displayName.slice(0,2).toUpperCase()??'G'}</span><div><strong>{context.viewer?.displayName??'Welcome, guest'}</strong><small>{context.viewer?.role??'Public community feed'}{context.viewer&&!context.viewer.approved?' · Approval pending':''}</small></div></div>
+      {context.signedIn&&<form action={signOut} className="logout-form"><button type="submit" className="quiet-button"><LogOut size={16}/>Sign out</button></form>}
+      <p className="prototype-note">Fictional demo · Not an emergency service. Use existing official channels for urgent help.</p>
     </aside>
-    <main id="content" className="campus-main" tabIndex={-1}>{children}</main>
+    <main id="content" className="campus-main" tabIndex={-1}><div className="mobile-brand"><Link href="/">CampusFix<span> KBU</span></Link>{context.viewer?.approved&&<Link href="/posts/new" className="icon-create" aria-label="Create post"><Plus size={21}/></Link>}</div>{children}</main>
+    <ContextSidebar/>
+    <Navigation mobile signedIn={context.signedIn} approved={!!context.viewer?.approved} reviewer={!!context.viewer?.reviewer}/>
   </div>;
 }

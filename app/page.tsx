@@ -1,4 +1,5 @@
-import { Feed, feedOffset } from '@/components/campusfix/feed';
-export default async function Home({ searchParams }: { searchParams: Promise<{ offset?: string }> }) {
-  return <Feed mode="home" title="Home Feed" offset={feedOffset((await searchParams).offset)} />;
+import { Feed } from '@/components/campusfix/feed';
+import type { SearchParams } from '@/features/campusfix/discovery';
+export default async function Home({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  return <Feed mode="home" title="Home Feed" params={await searchParams} />;
 }

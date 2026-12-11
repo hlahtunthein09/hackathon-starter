@@ -39,6 +39,31 @@ export type Database = {
         }
         Relationships: []
       }
+      demo_assets: {
+        Row: {
+          alt: string
+          height: number
+          id: string
+          path: string
+          width: number
+        }
+        ComputedFields: never
+        Insert: {
+          alt: string
+          height: number
+          id: string
+          path: string
+          width: number
+        }
+        Update: {
+          alt?: string
+          height?: number
+          id?: string
+          path?: string
+          width?: number
+        }
+        Relationships: []
+      }
       flags: {
         Row: {
           created_at: string
@@ -212,6 +237,110 @@ export type Database = {
           },
         ]
       }
+      post_edits: {
+        Row: {
+          action: string
+          actor_id: string
+          created_at: string
+          id: number
+          post_id: string
+          prior_body: string
+          prior_moderation: string
+          prior_title: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id: string
+          created_at?: string
+          id?: never
+          post_id: string
+          prior_body: string
+          prior_moderation: string
+          prior_title: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string
+          created_at?: string
+          id?: never
+          post_id?: string
+          prior_body?: string
+          prior_moderation?: string
+          prior_title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_edits_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "members"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "post_edits_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      post_images: {
+        Row: {
+          byte_size: number
+          created_at: string
+          height: number | null
+          nonce: string
+          object_path: string
+          owner_id: string
+          post_id: string
+          sha256: string
+          state: string
+          width: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          byte_size: number
+          created_at?: string
+          height?: number | null
+          nonce: string
+          object_path: string
+          owner_id: string
+          post_id: string
+          sha256: string
+          state?: string
+          width?: number | null
+        }
+        Update: {
+          byte_size?: number
+          created_at?: string
+          height?: number | null
+          nonce?: string
+          object_path?: string
+          owner_id?: string
+          post_id?: string
+          sha256?: string
+          state?: string
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_images_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "members"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "post_images_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: true
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       posts: {
         Row: {
           announcement_category: string | null
@@ -222,6 +351,8 @@ export type Database = {
           body: string
           category_id: string | null
           created_at: string
+          demo_image_id: string | null
+          edited_at: string | null
           id: string
           location_id: string | null
           moderation: string
@@ -230,7 +361,9 @@ export type Database = {
           status: string | null
           title: string
           type: string
+          version: number
           visibility: string
+          withdrawn_at: string | null
           can_respond: boolean | null
           can_review: boolean | null
         }
@@ -244,6 +377,8 @@ export type Database = {
           body: string
           category_id?: string | null
           created_at?: string
+          demo_image_id?: string | null
+          edited_at?: string | null
           id?: string
           location_id?: string | null
           moderation: string
@@ -252,7 +387,9 @@ export type Database = {
           status?: string | null
           title: string
           type: string
+          version?: number
           visibility: string
+          withdrawn_at?: string | null
         }
         Update: {
           announcement_category?: string | null
@@ -263,6 +400,8 @@ export type Database = {
           body?: string
           category_id?: string | null
           created_at?: string
+          demo_image_id?: string | null
+          edited_at?: string | null
           id?: string
           location_id?: string | null
           moderation?: string
@@ -271,7 +410,9 @@ export type Database = {
           status?: string | null
           title?: string
           type?: string
+          version?: number
           visibility?: string
+          withdrawn_at?: string | null
         }
         Relationships: [
           {
@@ -279,6 +420,13 @@ export type Database = {
             columns: ["category_id"]
             isOneToOne: false
             referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "posts_demo_image_id_fkey"
+            columns: ["demo_image_id"]
+            isOneToOne: false
+            referencedRelation: "demo_assets"
             referencedColumns: ["id"]
           },
           {
@@ -389,6 +537,22 @@ export type Database = {
           },
         ]
       }
+      upload_secrets: {
+        Row: {
+          id: boolean
+          secret: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          secret?: string
+        }
+        Update: {
+          id?: boolean
+          secret?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -413,6 +577,16 @@ export type Database = {
         Returns: boolean
       }
       is_member: { Args: Record<PropertyKey, never>; Returns: boolean }
+      visible: {
+        Args: {
+          mode: string
+          p: Omit<
+            Database["campusfix"]["Tables"]["posts"]["Row"],
+            Database["campusfix"]["Tables"]["posts"]["ComputedFields"]
+          >
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never
@@ -430,19 +604,64 @@ export type Database = {
     }
     Functions: {
       campusfix_create: { Args: { p_input: Json }; Returns: string }
+      campusfix_create_with_image: {
+        Args: {
+          p_hash: string
+          p_input: Json
+          p_nonce: string
+          p_signature: string
+          p_size: number
+        }
+        Returns: Json
+      }
+      campusfix_discover: {
+        Args: { p_filters?: Json; p_id?: string; p_mode?: string }
+        Returns: Json
+      }
+      campusfix_discover_base: {
+        Args: { p_filters?: Json; p_id?: string; p_mode?: string }
+        Returns: Json
+      }
+      campusfix_edit: {
+        Args: {
+          p_body: string
+          p_id: string
+          p_title: string
+          p_version: number
+        }
+        Returns: undefined
+      }
       campusfix_feed: {
         Args: { p_id?: string; p_mode?: string; p_offset?: number }
         Returns: Json
+      }
+      campusfix_feed_legacy: {
+        Args: { p_id?: string; p_mode?: string; p_offset?: number }
+        Returns: Json
+      }
+      campusfix_finish_image: {
+        Args: {
+          p_height: number
+          p_id: string
+          p_signature: string
+          p_width: number
+        }
+        Returns: undefined
       }
       campusfix_flag: {
         Args: { p_id: string; p_reason: string }
         Returns: undefined
       }
+      campusfix_image_path: { Args: { p_id: string }; Returns: string }
       campusfix_moderate: {
         Args: { p_action: string; p_id: string; p_reason: string }
         Returns: undefined
       }
       campusfix_private_notes: { Args: { p_id: string }; Returns: Json }
+      campusfix_storage_permission: {
+        Args: { p_operation: string; p_path: string }
+        Returns: boolean
+      }
       campusfix_support: {
         Args: { p_id: string; p_supported: boolean }
         Returns: undefined
@@ -457,6 +676,10 @@ export type Database = {
         Returns: undefined
       }
       campusfix_viewer: { Args: Record<PropertyKey, never>; Returns: Json }
+      campusfix_withdraw: {
+        Args: { p_id: string; p_version: number }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

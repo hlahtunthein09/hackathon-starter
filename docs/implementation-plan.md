@@ -2,6 +2,14 @@
 2026-12-11 | Proposed compressed event plan | PO approval required before each pass and remote write.
 Read AGENTS.md and project-spec.md. Keep original engineering principles; event-specific timeboxes below replace the original 8h schedule only after PO approval. No per-feature ExecPlans or repeated approval loops.
 
+## Current execution override — Pass 02
+
+PO accepted Pass 01 at `405d3188f7b780a8f6006dfe2bcc2e5a732e91d9`; Pass 02 authorized approximately 12:56 Thailand with a 90-minute target, confirmed 17:00 deadline. One primary agent owns implementation, shared files and migrations directly on main; a bounded read-only independent security review is permitted. Logical commits/pushes authorized, no branch/PR/deploy/Pass 03 automatically. Historical proposed lanes and pending authorizations below are superseded, not erased.
+
+Pass 02 covers server-side search/group/category/status/type filters, deterministic latest/support pagination, owner title/body edits with version checks and renewed academic review, audit-preserving withdrawal, real one-image uploads, coherent fictional community content and the approved three-column responsive visual direction. Uploads remain required by explicit PO decision; no deferral for polish. JPEG/PNG/WebP at most 5 MB, decoded/re-encoded server-side, private Storage, approved members only, ordinary public issues only. Preserve existing applied migration files. Remote batches require exact separate authorization; record execution in index.
+
+PO approved completion migration and 16 fictional posts/real support/state operations, exact 15 prior-test soft withdrawals, then image migration/private Storage/server validation secret separately. Email confirmation may be disabled on the exact project; actual setting was already disabled, so no Auth configuration mutation was needed. Trusted roles and posting approval remain unchanged. Target Pass 02 checkpoint approximately 14:26, protecting Pass 03/deployment/presentation/submission buffer. No P2 work.
+
 ## 1. Clock and checkpoints (Thailand time)
 At planning approx. 11:29; assume start 11:30 and conservative 17:00 deadline (official overview conflicts with tentative 17:30–18:00 submission). 330 min remain at 11:30. Confirm actual time and submission window. If start later, cut P1, not authorization/testing. Pitch deck required TODAY; prepare in parallel.
 

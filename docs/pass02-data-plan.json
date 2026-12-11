@@ -1,0 +1,21 @@
+{
+  "projectRef": "hzjxeltklxfbgdlkspqz",
+  "migration": "20261211061000_campusfix_completion.sql",
+  "storageChanges": "PO rejected upload deferral. Separately authorized 20261211062500_campusfix_images.sql, private campusfix-reports bucket, server validation-secret setup and user-scoped upload/security tests. Curated assets remain synthetic only. PO also separately authorized applied 20261211064500 download-only signing hardening and 20261211065000 CDN metadata preflight correction.",
+  "newAccounts": 0,
+  "seedPostCount": 16,
+  "retireMethod": "Owner-authenticated soft withdrawal of only these exact previously identified test records; preserve posts, Stars, responses and all audit history. No deletion/reset.",
+  "retirePostIds": [
+    "fc779a6e-4849-493f-ad71-8436371e29e7", "2d6a3f7a-1738-488a-a54b-4fa802a5d058",
+    "655d8018-c184-494a-b9ba-d1eae3a0d130", "97d2a010-535f-483f-908f-043129554ba9",
+    "48d5dc93-0689-4a68-8ada-47d8d528534c", "43cc9f0f-4d06-4d56-9746-4991811f443e",
+    "273ca47f-6715-4d41-a2f9-288bcb93dc10", "49c0b633-ad39-4d1a-8d1e-088c1342a52c",
+    "08c73c10-1229-486f-83ba-41727d1a2253", "f68b888c-e5b9-4f83-a6f4-013c701d5db3",
+    "063b7e93-24f1-4a9c-8d6e-af7fb40d4e05", "ba59d3ca-d445-42fa-95e3-e19b958d1dea",
+    "a8bf69b9-b595-4422-b1ca-5883b656ec24", "8e11ed0e-ee7f-4a76-8341-1e46bea4f4e2",
+    "6cec3989-5870-4a15-8876-f1181003dd70"
+  ],
+  "seedTopics": ["Dorm lounge fan", "Shared sink plumbing", "Damaged wardrobe", "Classroom projector", "Classroom air conditioning", "Dorm Wi-Fi", "Water dispenser", "Shared laundry area", "Campus path lighting", "Study space cleanliness", "Classroom connectivity", "Constructive academic feedback", "Teacher study session", "Staff maintenance notice", "Office student services notice", "Office campus welcome"],
+  "seedOperations": "Create posts using existing ordinary user sessions; use actual Star, staff-response, owner-resolution and academic review RPCs. Operator SQL only assigns five allowlisted illustrative images and simulated fictional display timestamps to exact newly created post IDs. No invented supporter counts, no fabricated actual history.",
+  "verification": "P0 regressions plus pre-pagination search/filter isolation, deterministic sorting/pages, cross-owner edit/withdraw denials, academic renewed review, preserved audit/support records and withdrawn visibility. Private schema remains unexposed; legacy feed RPC revoked from direct API callers."
+}

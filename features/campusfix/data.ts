@@ -1,8 +1,19 @@
 import 'server-only';
 import { createClient } from '@/lib/supabase/server';
 import { parsePostCard, viewerSchema, privateNotesSchema, type Viewer, type PostCard } from './contracts';
+import type { DiscoveryFilters } from './discovery';
+import { z } from 'zod';
 
 export type FeedMode = 'home' | 'relevant' | 'mine' | 'review';
+export async function getDiscovery(mode:FeedMode,filters:DiscoveryFilters,id?:string):Promise<{posts:PostCard[];hasMore:boolean;error:string|null}> {
+ try {
+ const client=await createClient();
+ const {data,error}=await client.rpc('campusfix_discover',{p_mode:mode,p_filters:filters,p_id:id});
+ if(error) return {posts:[],hasMore:false,error:'The feed is unavailable. Please try again.'};
+ const result=z.object({posts:z.array(z.unknown()),hasMore:z.boolean()}).parse(data);
+ return {posts:result.posts.map(parsePostCard),hasMore:result.hasMore,error:null};
+ }catch{return {posts:[],hasMore:false,error:'The feed could not be loaded. Please try again.'};}
+}
 export async function getPrivateNotes(id: string) {
   try {
     const client = await createClient();

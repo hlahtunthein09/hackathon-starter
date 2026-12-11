@@ -47,7 +47,10 @@ export const postCardSchema = z.object({
   category: z.string(), location: z.string().nullable(), authorLabel: z.string(), role: z.enum(roles),
   status: z.enum(['open', 'in_progress', 'resolved']).nullable(), moderation: z.enum(['pending', 'published', 'hidden']),
   visibility: z.enum(['public', 'confidential']), createdAt: z.string(), starCount: z.number().int().nonnegative(),
-  viewerHasStar: z.boolean(), allowedActions: z.array(z.enum(['star', 'flag', 'respond', 'resolve', 'reopen', 'moderate', 'publish'])),
+  viewerHasStar: z.boolean(), allowedActions: z.array(z.enum(['star', 'flag', 'respond', 'resolve', 'reopen', 'moderate', 'publish', 'edit', 'withdraw'])),
+  categoryId:z.string().nullable().default(null),locationId:z.string().nullable().default(null),version:z.number().int().default(0),
+  editedAt:z.string().nullable().default(null),withdrawn:z.boolean().default(false),
+  image:z.object({src:z.string().regex(/^\/(?:images\/[^?#]+|api\/posts\/[0-9a-f-]+\/image)$/),width:z.number().int().positive(),height:z.number().int().positive(),alt:z.string()}).nullable().default(null),
   response: z.object({ body: z.string(), authorLabel: z.string(), role: z.enum(roles), createdAt: z.string() }).nullable(),
 });
 export type PostCard = z.infer<typeof postCardSchema>;

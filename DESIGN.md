@@ -1,6 +1,24 @@
-# DESIGN.md — CampusFix minimum visual contract
+# DESIGN.md — CampusFix visual contract
 
-Approved by PO in kickoff chat, 2026-12-11. This minimum contract supersedes the unfilled placeholders below; broader visual identity remains unspecified.
+## Pass 02 approved direction — 2026-12-11
+
+PO's supplied social-feed screenshot and Pass 02 brief supersede the initial neutral contract below. The private v0 project was inaccessible; its screenshot is the reference. This is a campus community application, not a marketing page or dashboard.
+
+- Desktop: three columns, 230px navigation, flexible central feed (up to 650px), 300px contextual sidebar; centered max shell 1376px. Hide context below 1181px. Below 741px use compact branding, readable single feed and fixed bottom navigation with safe-area spacing. Permission-aware compose and review links.
+- Warm background `#f5f2ed`, white cards, strong dark foreground; orange `#c44719` informed by supplied university branding. Darker orange for selected navigation. Blue progress, green resolution, amber open always have accompanying text/icons.
+- Existing Arial/system typography; headings 750–800 weight, body 15px desktop/14px mobile, metadata generally 13px. No new font dependency. Restrained 7–9px corners, thin warm borders, modest shadows.
+- Existing Lucide icons with consistent emphasized navigation strokes, filled selected Star and active navigation. No sparkle motifs, fake notification dots, analytics or dead controls.
+- Dynamic cards show trusted role, safe identity/anonymity, real status, category/location, actual support and staff response. Announcements have a restrained top accent. Confidential/moderation labels remain separate from issue status.
+- Supplied campus photograph and university logo establish identity; five curated report images are explicitly illustrative. All community content is fictional. User-uploaded images use a separate private Storage path and are never substituted by curated assets.
+- Mixed image ratios use intrinsic dimensions and `object-fit: contain`; image links allow closer inspection. Uploaded images bypass Next image optimization and use a no-store authorization route so optimized copies cannot outlive publication.
+- Native dedicated compose/edit routes, labeled controls, native filter disclosure, explicit withdrawal/resolution confirmation. Pending buttons disable duplicate submission, errors receive focus, Star selection reflects actual persistence. Image preview/removal and a validating/uploading pending state.
+- CSS hover/press transitions only, reduced-motion honored. Semantic forms, visible focus and keyboard access. Aim for 44px primary touch targets; manual desktop/mobile/keyboard validation remains NOT_RUN pending hands-on review.
+
+Skills applied: Gemini Frontend Design for feed hierarchy/composition, Modern Web Guidance for grid/navigation/forms/images, Emil Design Engineering for press/pending/selected states. Break UI reserved for Pass 03. PO later supplied `https://github.com/YanNaingYan/V0_Design`; its CSS and CampusFix components informed localized gutter/alignment corrections, without importing mock behavior or dependencies. Template below retained as historical context, not current implementation authority.
+
+## Historical Pass 01 minimum
+
+Approved by PO in kickoff chat, 2026-12-11. Superseded for Pass 02 by the direction above.
 
 - Responsive single-column social feed; desktop side navigation and mobile wrapping navigation.
 - Existing system typography, neutral palette and Tailwind scales; no decorative imagery or animation.

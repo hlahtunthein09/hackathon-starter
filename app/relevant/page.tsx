@@ -1,5 +1,6 @@
-import { Feed, feedOffset } from '@/components/campusfix/feed';
+import { Feed } from '@/components/campusfix/feed';
+import type { SearchParams } from '@/features/campusfix/discovery';
 export const metadata = { title: 'Relevant Feed | KBU CampusFix' };
-export default async function Page({ searchParams }: { searchParams: Promise<{ offset?: string }> }) {
-  return <Feed mode="relevant" title="Relevant Feed" offset={feedOffset((await searchParams).offset)} />;
+export default async function Page({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  return <Feed mode="relevant" title="Relevant Feed" params={await searchParams} />;
 }

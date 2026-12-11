@@ -32,3 +32,25 @@ Opt-in commands (they perform hosted synthetic mutations; `npm run check` never 
 Applied preflight correction: active duplicate flags stay idempotent; reflagging a dismissed flag reopens that member's review item. Moderation decisions remain in the audit table. A read-only null feed mode currently yields an empty result rather than a validation error; it does not broaden visibility (minor deferred).
 
 `features/campusfix/fixtures.ts` remains a local development fixture, never a live fallback. Existing disposable SQL test script was NOT_RUN against hosted DB; live HTTP/RPC tests replace it for this checkpoint. Manual browser/keyboard and deployed checks are separately NOT_RUN.
+
+## Pass 02 additions (supersede earlier authorization status)
+
+PO accepted Pass 01 and separately approved completion/data, image/Storage/validation-secret, download-only hardening, and hosted download-preflight corrections. Applied migrations `20261211061000`, `20261211062500`, `20261211064500`, `20261211065000` must remain immutable alongside earlier history. Exact execution and checks are recorded in `docs/index.md`. No resets or physical deletion. Completion's first syntax failure rolled back before application; it was corrected before its first successful execution.
+
+`campusfix_discover` applies visibility/routing and search/group/category/status/type filters before deterministic 12-item paging. Direct legacy/base function execution is revoked. Owner title/body edits preserve trusted fields, routing, support and audit; academic edits return to pending. Version checks reject stale edits/withdrawals. Withdrawal removes public access while retaining audit. Private reports stay author plus explicitly assigned independent reviewer only.
+
+Images: `campusfix-reports` is private; one row/object per eligible ordinary public issue. The application decodes real JPEG/PNG/WebP up to 5 MB with Sharp, rejects animation/oversized dimensions, rotates and re-encodes to metadata-stripped WebP. A server-only HMAC secret attests reservation and finalization; it is installed only in ignored `.env.local`, never `NEXT_PUBLIC_*`. New deployments need separate authorized server-secret configuration. No service-role client is used by application upload/read operations.
+
+The user-scoped upload reserves a pending post and opaque object path, writes sanitized bytes, and atomically publishes after finalization. Clients cannot reserve without server attestation or list/read pending paths; random path contains no owner ID. No upsert/update policy. Ready image reads require current publication and non-withdrawal. SELECT is limited to exact live-download and CDN metadata-preflight operations; signing, listing and other operations are denied. The app serves through `/api/posts/[id]/image` with no-store/nosniff and unoptimized Next images, avoiding image optimizer or bearer-URL caches. Already downloaded copies cannot be recalled. No app signed URLs are used.
+
+Failure handling: best-effort remove pending object then owner soft-withdraw draft. Storage DELETE may require SELECT that is deliberately denied for pending objects; failed cleanup leaves inaccessible pending data, never a published image. Reservations expire after 15 minutes; abandoned objects may require later operator cleanup. No automatic destructive cleanup job is in scope. Do not claim guaranteed physical erasure or run broad deletion.
+
+Curated images in `public/images/` are separate, deliberately public fictional assets. They have no confidentiality guarantee and remain independently reachable even when their demo association is withdrawn. Real uploads never use that directory.
+
+PO authorized email-confirmation disable on the exact project. Read-only Auth settings already reported email/password enabled and confirmation disabled; no Auth configuration mutation was needed. Unapproved Student default, membership approval and operator-only privileged roles remain. No additional accounts were created for Pass 02; new-registration integration is NOT_RUN.
+
+Opt-in hosted commands, only within separately approved scope:
+
+- `node --env-file=.env.local scripts/seed-community.mjs --authorized`: existing seven sessions; 16 fictional posts, real support/responses/state changes; operator-curated five images and simulated fictional timestamps. Reuses ignored exact-ID handoff and soft-withdraws only the 15 enumerated historical test IDs in the reviewed data plan.
+- `node scripts/setup-upload-secret.mjs --authorized`: verifies account/ref/link, reads the generated DB validation secret into ignored local server environment without printing it. Never include this environment in source/evidence.
+- `node --env-file=.env.local scripts/pass02-integration.mjs --authorized`: real SSR-cookie native-form upload and user-scoped discovery/edit/withdraw/storage regressions. Uses synthetic records with exact-ID soft-withdrawal in finally, no new accounts or service key. Detailed evidence is ignored `.env.campusfix-pass02-evidence.json`. This is browserless HTTP testing, not visual verification.

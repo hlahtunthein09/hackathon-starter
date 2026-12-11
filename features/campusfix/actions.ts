@@ -5,6 +5,8 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { announcementInput, issueInput, transitionInput, viewerSchema, registrationInput } from './contracts';
+import {editInput} from './discovery';
+import {uploadIssue} from './image-upload';
 
 export type ActionState = { error?: string; success?: string };
 const value = (form: FormData, key: string) => String(form.get(key) ?? '');
@@ -16,7 +18,7 @@ async function member() {
   const result = await client.rpc('campusfix_viewer');
   const viewer = viewerSchema.safeParse(result.data);
   if (result.error || !viewer.success || !viewer.data.approved) throw new Error('Operator approval is required for this controlled demo.');
-  return { client, viewer: viewer.data };
+  return { client, viewer: viewer.data,actorId:String(data.claims.sub) };
 }
 function refreshFeeds() {
   for (const path of ['/', '/relevant', '/my-posts', '/moderation', '/posts/[id]']) revalidatePath(path, 'page');
@@ -32,11 +34,11 @@ export async function authenticate(_: ActionState, form: FormData): Promise<Acti
       if (!registration.success) return { error: 'Enter a display name of 1–60 characters.' };
       const { error } = await client.auth.signUp({ ...input.data, options: { data: { display_name: registration.data.displayName } } });
       if (error) return { error: 'Registration could not be completed. Ask the demo operator for help.' };
-      return { success: 'Check your email if confirmation is required, then sign in. Posting requires demo operator approval. Privileged accounts are provisioned separately.' };
+      return { success: 'Account created. You can sign in immediately. Posting requires demo operator approval; privileged roles are provisioned separately.' };
     }
     if (mode !== 'login') return { error: 'Invalid authentication request.' };
     const { error } = await client.auth.signInWithPassword(input.data);
-    if (error) return { error: 'Unable to sign in. Check credentials and email confirmation.' };
+    if (error) return { error: 'Unable to sign in. Check your email and password.' };
   } catch { return { error: 'Authentication is unavailable. Please try again.' }; }
   redirect('/');
 }
@@ -48,7 +50,7 @@ export async function signOut() {
 export async function createPost(_: ActionState, form: FormData): Promise<ActionState> {
   let id: string;
   try {
-    const { client, viewer } = await member();
+    const { client, viewer,actorId } = await member();
     const kind = value(form, 'type');
     if (value(form, 'synthetic') !== 'on') return { error: 'Confirm that this is synthetic demo content.' };
     const raw = { category: value(form, 'category'), title: value(form, 'title'), body: value(form, 'body'), location: value(form, 'location'), anonymous: form.get('anonymous') === 'on', confidential: form.get('confidential') === 'on', audience: value(form, 'audience') };
@@ -56,9 +58,15 @@ export async function createPost(_: ActionState, form: FormData): Promise<Action
     const input = kind === 'issue' ? issueInput.safeParse(raw) : announcementInput.safeParse(raw);
     if (!input.success) return { error: input.error.issues.map(i => i.message).join(' ') };
     if (kind === 'announcement' && viewer.role === 'student') return { error: 'A provisioned publisher role is required.' };
-    const result = await client.rpc('campusfix_create', { p_input: { ...input.data, type: kind } });
-    if (result.error || typeof result.data !== 'string') return { error: 'Post was not saved. Check your permissions and category, then retry.' };
-    id = result.data;
+    const file=form.get('image');
+    if(file instanceof File&&file.size>0) {
+      if(kind!=='issue'||raw.confidential||raw.category==='uni-academic')return {error:'Images are available only for ordinary public issue reports.'};
+      id=await uploadIssue(client,actorId,{...input.data,type:kind},file);
+    }else{
+      const result = await client.rpc('campusfix_create', { p_input: { ...input.data, type: kind } });
+      if (result.error || typeof result.data !== 'string') return { error: 'Post was not saved. Check your permissions and category, then retry.' };
+      id = result.data;
+    }
     refreshFeeds();
   } catch (error) { return { error: error instanceof Error ? error.message : 'Post was not saved.' }; }
   redirect(`/my-posts?created=${encodeURIComponent(id)}`);
@@ -69,7 +77,11 @@ export async function interact(_: ActionState, form: FormData): Promise<ActionSt
     const id = idSchema.parse(value(form, 'id'));
     const action = value(form, 'action');
     let result;
-    if (action === 'star') {
+    if(action==='withdraw') {
+      if(form.get('confirm')!=='on')return {error:'Confirm withdrawal first.'};
+      const version=z.coerce.number().int().nonnegative().parse(value(form,'version'));
+      result=await client.rpc('campusfix_withdraw',{p_id:id,p_version:version});
+    }else if (action === 'star') {
       const supported = z.enum(['true','false']).parse(value(form, 'supported')) === 'true';
       result = await client.rpc('campusfix_support', { p_id: id, p_supported: supported });
     } else if (action === 'flag') {
@@ -92,4 +104,15 @@ export async function interact(_: ActionState, form: FormData): Promise<ActionSt
   } catch (error) {
     return { error: error instanceof z.ZodError ? 'Check the form values and try again.' : error instanceof Error ? error.message : 'Change was not saved.' };
   }
+}
+export async function editPost(_:ActionState,form:FormData):Promise<ActionState> {
+ let id:string;
+ try {
+ const {client}=await member();
+ const input=editInput.parse({id:value(form,'id'),version:value(form,'version'),title:value(form,'title'),body:value(form,'body')});
+ const result=await client.rpc('campusfix_edit',{p_id:input.id,p_version:input.version,p_title:input.title,p_body:input.body});
+ if(result.error)return {error:'Edit was not saved. Refresh the post and check your permissions. Academic edits require renewed review.'};
+ id=input.id;refreshFeeds();
+ }catch{return {error:'Check the title and description, then try again.'};}
+ redirect(`/posts/${id}`);
 }
