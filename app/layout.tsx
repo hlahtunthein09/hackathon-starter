@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Hackathon Starter",
-  description: "Neutral application scaffold",
+  title: "KBU CampusFix",
+  description: "Controlled campus reporting and announcements prototype",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

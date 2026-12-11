@@ -1,4 +1,15 @@
-# DESIGN.md — Design Specification Template
+# DESIGN.md — CampusFix minimum visual contract
+
+Approved by PO in kickoff chat, 2026-12-11. This minimum contract supersedes the unfilled placeholders below; broader visual identity remains unspecified.
+
+- Responsive single-column social feed; desktop side navigation and mobile wrapping navigation.
+- Existing system typography, neutral palette and Tailwind scales; no decorative imagery or animation.
+- Text labels for trusted author role, category, anonymity, issue status and moderation visibility.
+- Semantic native forms, clear errors and persistence feedback, visible keyboard focus, at least 44px action targets.
+- Home, Relevant, My Posts, compose, sign in/register, account and independent review queue support the P0 journeys.
+- Modern Web Guidance informs form semantics, autofill, validation after submission, focus on errors and accessible status announcements. Manual visual verification remains NOT_RUN.
+
+## Original template (retained for later completion)
 
 > Status: **UNFILLED TEMPLATE**. Every field below is a placeholder. The Product Owner (PO) fills and approves this document before any visual direction is implemented. Do not invent product-specific decisions here. Human-approved Figma files or an approved DESIGN.md override skill defaults.
 

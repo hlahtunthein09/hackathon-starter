@@ -1,17 +1,56 @@
-# Implementation plan
-Status: PRE-EVENT SCAFFOLD ONLY. No product work authorized.
+# CampusFix — Three-Pass implementation plan
+2026-12-11 | Proposed compressed event plan | PO approval required before each pass and remote write.
+Read AGENTS.md and project-spec.md. Keep original engineering principles; event-specific timeboxes below replace the original 8h schedule only after PO approval. No per-feature ExecPlans or repeated approval loops.
 
-| Elapsed | Work | Exit |
-| --- | --- | --- |
-| 00:00–00:45 | Research and design in parallel | P0 journey and scope freeze |
-| 00:45–01:30 | Contracts and risk spikes | Risks and fallbacks decided |
-| 01:30–02:00 | Shared foundation | Schema, permissions, contracts |
-| 02:00–04:00 | Pass 1 | Real P0 demo |
-| 04:00–05:30 | Pass 2 | Approved completeness, feature freeze |
-| 05:30–06:30 | Pass 3 | Critical verification and fixes |
-| 06:30–07:15 | Deployment/rehearsal | Hosted smoke and demo |
-| 07:15–08:00 | Buffer | Critical fixes only |
+## 1. Clock and checkpoints (Thailand time)
+At planning approx. 11:29; assume start 11:30 and conservative 17:00 deadline (official overview conflicts with tentative 17:30–18:00 submission). 330 min remain at 11:30. Confirm actual time and submission window. If start later, cut P1, not authorization/testing. Pitch deck required TODAY; prepare in parallel.
 
-Team lanes (assign after problem selection): PO/research and integration, UI/UX, implementation lane A, implementation lane B. UI teammate may start reference work during research. Agree owners of shared contracts, CSS, migrations and routing before parallel edits.
+| Time | Minutes | Work | Exit |
+|---|---:|---|---|
+| 11:30–12:00 | 30 | PO spec/contract review, risk spikes and shared foundation in parallel | schema, roles, safe projection, ownership, minimum UI approved; smoke and migration target confirmed |
+| 12:00–14:00 | 120 | Pass 01: Make it work | all approved P0 slices integrated, real golden path; PO checkpoint |
+| 14:00–14:50 | 50 | Pass 02: Make it complete | only P1 in priority order, visual polish; feature freeze at 14:50 |
+| 14:50–15:35 | 45 | Pass 03: Make it demo-ready | high-risk independent review, integrated acceptance, fixes |
+| 15:35–16:20 | 45 | Deployment / demo rehearsal / deck finalization | deployed smoke, synthetic accounts, deck/video links tested |
+| 16:20–17:00 | 40 | Final submission and contingency | finalize as soon as portal permits; critical fixes only, no scope changes |
 
-For each pass record the approved slices, owner, dependencies, evidence and timebox; no per-feature ExecPlan required.
+Total 330 min; aim first complete demo by 14:00; pitch deck draft during Pass 01, update with real evidence after checkpoint; final deck by 16:20, target submit before 17:00. If organizer opens submission later than overview deadline, confirm with organizer and keep all artifacts ready. Reserve lunch/short breaks through staggered team coverage; no assumption every member works uninterrupted.
+
+## 2. Team lanes (proposed, assign actual names at gate)
+| Lane | Owns | Pass 01 | Pass 02/03 |
+|---|---|---|---|
+| A — PO/integration & data | schema, migrations, lib/supabase, identity/role contracts, integration | auth, roles, RLS/grants, seed/provision, critical projection review | integrate; high-risk tests with peer; deploy |
+| B — Feed & posting | feature posts/feed, related routes | compose issue/announcement, Home/Relevant/My Posts, safe DTO | search/filter/optional edit; check anonymity |
+| C — Engagement & moderation | feature support/resolution/moderation, related routes | star, status/response, flags, restricted review | priority refinements; negative tests |
+| D — UI/UX & pitch | DESIGN.md after PO approval, shared UI/tokens, deck | reference/layout, responsive shell, reusable cards/form states; draft pitch | polish, manual checks, demo video/rehearsal and final links |
+
+One migration owner (A), one shared styling/components owner (D), agreed DTOs before parallel work. Others build against explicit local fixtures if DB blocked; fixture evidence not live PASS. No simultaneous same-file edits; integrate early. If fewer parallel coding lanes available, A/C prioritize security, B feed, D design/deck; do not add features.
+
+## 3. Preflight / risk spikes (first 30 min, parallel)
+- PO confirms permitted starter use and exact deadline, approves proposed technical contract and minimum DESIGN.md/Figma direction. Keep current dependencies. AGENTS.md pre-event Git restriction must be explicitly resolved for current work; prior publication approval not blanket future push/commit authority. Read-only repo inspection already performed.
+- A: recheck local status if authorized, current repo, CLI whoami/projects list, exact project `hackathon` / `hzjxeltklxfbgdlkspqz`, migration list, dry run; inspect schema. Prior manual and Codex read checks passed; actual new domain migration and Auth/RLS NOT_RUN. No re-login/relink/upgrades without PO. Request explicit authorization for additive migration, synthetic accounts, seed and any Auth config changes. Do not reset/repair. If target/account mismatch stop remote writes.
+- A/C: spike trusted role assignment and safe feed projection; test guest/owner/unrelated/assigned/privileged roles and private visibility with actual Auth/DB once authorized. No privileged identity from user metadata. If restricted content isolation not demonstrable, disable that intake and disclose gap (PO decision), never make public.
+- B/D: agree card DTO, category/location selectors, navigation and states, route ownership; confirm demo shell HTTP and early hosting configuration when authorized. Read relevant installed Next docs and selected design skills. No full redesign.
+- Fallback: if email delivery unavailable, provision controlled demo accounts after PO approval; no institutional verification claim. If no migration access, continue local UI/contract work and ask PO to run reviewed SQL/migration on exact target, then rerun real tests. If hosting blocked, prepare backup video and disclose deployment limitation; organizer laptop cannot depend on local machine.
+
+## 4. Pass 01 — Product coverage (P0)
+Authorization: pending. Thin slices, no per-feature review waiting. Sequence dependencies: approved contracts -> shared schema/role/safe projection -> real endpoints -> integration.
+- A: identity/session, trusted role and assignments; schema/RLS/grants/narrow mutations; synthetic demo actors (student A/B, teacher, dorm staff, unmatched staff, office, independent moderator). Preserve old migration; apply new migration only after explicit remote scope approval. Generate types. No real university credentials/data.
+- B: report + announcement forms, validation, Home/Relevant/My Posts/detail; show role, category, status and safe author; moderation visibility enforced in data access. Use public projection not raw tables.
+- C: Star unique/idempotent; role-scoped response + progress, owner resolution; flag queue, restricted academic review and hide/keep/approve safe public-intent feedback. Cross-role denial and leakage checks from start.
+- D: design-guided functional shell, role-aware nav, form labels/errors, post cards, status variations (text + color), mobile layout, keyboard focus; deck research/story draft. Select relevant skill only per AGENTS.md.
+Exit: real golden path from project-spec; AC01–09 evidence on critical paths; if P0 incomplete do not start P1. Report READY_FOR_REVIEW / PARTIAL / BLOCKED and obtain PO decision.
+
+## 5. Pass 02 — Completion (P1)
+Authorization: pending. Ordered budget: (1) search/category/status filters and Most Supported; (2) safe own edit/withdraw after contract approval; (3) optional one image ONLY if storage/security spike fits; (4) design refinements, loading/empty/error and responsive improvements. Do not build messenger/general comments/AI. Defer optional work to protect P0; record DEFERRED_BY_PO. Freeze new features 14:50. D updates deck and prepares demo scenario. Exit: approved P1 complete or explicit deferral; core checks rerun; PO checkpoint.
+
+## 6. Pass 03 — Verification and acceptance
+Authorization: pending. Independent reviewer (peer/different agent) read-only first, focus on role escalation, RLS/grants, raw REST/RPC access, anonymous identifiers, private/hidden visibility, staff assignment, owner-only state transitions, atomic uniqueness and moderation. Do not spend time on exhaustive low-risk reviews. Run targeted positive/negative tests against actual user-scoped DB/Auth clients, then `npm run check` (lint, typecheck, native tests, build). HTTP smoke via `npm run test:smoke` using actual port/base URL; manual desktop/mobile key screens, accessibility and stress fixtures via break-ui only as relevant. No browser automation. Evidence revision and environment required; if code/policy changes rerun affected checks. Security failures block public feature. Exit: PO/team integrated golden path and acceptance decision.
+
+## 7. Deploy, rehearse, submit
+Only with PO authorization: deploy to intended Vercel project, public key config only, verify exact DB target and access policies; no real sensitive content or unattended open production intake. Test hosted site from clean browser, role logins and public/private views; verify organizer-laptop compatible. Use synthetic demo credentials through approved non-public handoff, not Git or public slides. Backup recording if possible. Pitch 0:00–0:45 problem/users; 0:45–1:30 solution; 1:30–3:15 demo; 3:15–4:15 technical/innovation; 4:15–5:00 impact/limits. Q&A separate. Submit title/summary, problem/users, solution/stack, public repo and accessible final deck; demo/video links optional per guide but valuable. Check links incognito, save final before deadline, confirm locked submission. No post-deadline deck changes.
+
+## 8. Agent workflow and evidence
+Codex VS Code primary (PO preference GPT-6.1 Sol Medium). Use separate reviewer for high-risk boundaries if feasible; do not assume model cost or availability. Read AGENTS.md, project-spec.md, plan, index, and relevant source only. Implement authorized pass/lane; no new dependency or scope without approval. No blind retries after two failures without evidence. Report exact blocker; continue unaffected work. Commit/push only when authorized.
+
+Checkpoint record: Pass / time / revision / slice / owner / actual PASS, FAIL, BLOCKED, NOT_RUN, DEFERRED_BY_PO or STALE / command or manual evidence / limitation / next action / PO authorization. Never count fixture as integration or no-op push as new migration execution. Keep old evidence; update superseding status rather than erase history.
