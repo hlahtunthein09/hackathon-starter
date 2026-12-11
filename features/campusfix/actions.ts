@@ -46,7 +46,7 @@ export async function authenticate(_: ActionState, form: FormData): Promise<Acti
     }
   } catch { return { error: 'Authentication is unavailable. Please try again.' }; }
   revalidatePath('/', 'layout');
-  redirect('/');
+  redirect(mode === 'signup' ? '/relevant' : '/');
 }
 export async function signOut() {
   const client = await createClient();
