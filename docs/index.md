@@ -1,6 +1,16 @@
 # CampusFix — Execution index
-2026-12-11 | Team Warriors | Current pass: PASS 03A — BOUNDED PRIORITY EXTENSION
-Current status: READY_FOR_REVIEW; recommend FUNCTIONAL_FREEZE after PO acceptance of the integrated extension. PO accepted the independent PASS_WITH_NON_BLOCKING_NOTES verdict and authorized this final bounded feature extension on main, including commits/pushes. Started approximately 15:04 Thailand; target 10–15 minutes; confirmed deadline 17:00. Exact priority migration/regression batch separately approved. Earlier documentation changes/pass record preserved. Pass 03B and deployment remain unauthorized. Historical evidence retained below.
+2026-12-11 | Team Warriors | Current pass: PASS 03B — UI/UX ENHANCEMENT
+Current status: READY_FOR_REVIEW, with scoped visual acceptance. PO accepted FUNCTIONAL_FREEZE and authorized Pass 03B plus commits/pushes to main in the supplied brief. Interrupted working-tree changes were recovered and completed; the stale Pass 03A checkpoint did not describe their progress. The PO renewed a narrow localhost visual-check exception in this resume. No hosted records or infrastructure changed. Deployment remains a separate gate. Historical evidence is retained below.
+
+## Current Pass 03B checkpoint — 17:19 Thailand
+
+- Full report, audit dispositions, skills, actual evidence and remaining limits: [pass03b-ui-checkpoint.md](pass03b-ui-checkpoint.md). Captures: [Pass 03B evidence](../audit-output/campusfix-pass03b/README.md).
+- PASS: final lint/typecheck/17 native tests/production build; production app smoke and 25 read-only UI HTML checks; guest plus seven real role sessions for navigation/compose/review/edit denial. Development UI HTML checks: 29 PASS.
+- PASS: six-size guest visual inspection, mobile content above bottom navigation, focused auth rendering, maximum-text/multilingual/image/reviewer fixtures, native radio keyboard/preselection, filter reset and guest shared-shell continuity in development and production. CSS 200% zoom simulation passed; native browser/OS zoom NOT_RUN.
+- PARTIAL boundaries: authenticated tablet shortcut render, full authenticated browser transition chain and repeated upload-preview flow remain unverified in this resume. New hosted mutation suites and deployment NOT_RUN. Existing functional evidence is not relabeled as fresh.
+- Privacy concern: previously committed team-report-page-4.png contains personal Facebook reference details. Reported to PO; no deletion or history rewrite. New evidence uses fictional content.
+- Timing: recorded verification window 16:56–17:19 (about 23 minutes); earlier reading/interrupted-session duration not reconstructed. Recovered DESIGN records the extended 18:00 deadline. Next action: PO checkpoint decision, then separately authorized deployment/rehearsal.
+- Tested implementation: `44bb325e9708efc9cde6e2feb133aa83d4107990`. The documentation/evidence publication commit follows it in main history; remote/clean-tree confirmation is provided in the final handoff. Local production build runs at `http://localhost:3000`; `/ui-check` is deliberately unavailable in production.
 
 ## Canonical references
 - [pass-record.md](pass-record.md): consolidated implemented-pass history, revisions, evidence and outstanding gates.

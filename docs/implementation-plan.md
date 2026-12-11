@@ -2,6 +2,10 @@
 2026-12-11 | Proposed compressed event plan | PO approval required before each pass and remote write.
 Read AGENTS.md and project-spec.md. Keep original engineering principles; event-specific timeboxes below replace the original 8h schedule only after PO approval. No per-feature ExecPlans or repeated approval loops.
 
+## Current execution override — Pass 03B resume
+
+PO accepted FUNCTIONAL_FREEZE and authorized the comprehensive UI pass, normal commits/pushes to main, and later a narrow localhost read-only browser exception. Interrupted working-tree work was recovered and completed at implementation `44bb325e9708efc9cde6e2feb133aa83d4107990`. Verification and remaining limits are in `docs/pass03b-ui-checkpoint.md` and the current index. Status READY_FOR_REVIEW. No schema/hosted mutations, new features or deployment authorized by this pass; do not auto-advance. Earlier overrides below remain historical.
+
 ## Bounded priority extension — 15:04 Thailand
 
 PO accepted the independent PASS_WITH_NON_BLOCKING_NOTES verdict and authorized one final priority extension on main, including commits/pushes. Target 10–15 minutes; integration verification may exceed this target and must be reported. Single primary migration/source owner. Low/Medium/High reporter assessment, compatible creation, versioned owner editing, safe projection and pre-pagination filtering/sorting; CF-01 Announcements controls and CF-02 authorization test assertions. Preserve all sixteen curated posts. Separate exact remote batch approved in chat; no other account/Auth/privilege/deployment changes. Stop at extension checkpoint; Pass 03B/deployment remain unauthorized.

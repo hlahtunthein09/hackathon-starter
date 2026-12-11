@@ -12,8 +12,8 @@ This document consolidates the implemented passes. Times are approximate Thailan
 | Pass 01: live integration | Approximately 12:19–12:34 | Applied domain schema, seven synthetic accounts, real P0 persistence and authorization | READY_FOR_REVIEW; subsequently accepted by PO | `405d318` |
 | Pass 02: completion | Approximately 12:56–13:48 | Discovery, owner management, real image uploads, community content and social-platform interface | READY_FOR_REVIEW; subsequently accepted by PO | `99886e4` |
 | Pass 03A: functional stabilization | Approximately 13:55–14:19 | 3 MiB upload boundaries, registration verification, stale-review fix and full affected regressions | READY_FOR_REVIEW; independent PASS_WITH_NON_BLOCKING_NOTES subsequently accepted by PO | `d122d07` |
-| Pass 03A: bounded priority extension | Approximately 15:04–15:16 | Reporter priority, discovery/edit/image integration, two review fixes | READY_FOR_REVIEW; integrated extension awaiting PO acceptance | `9068343` (implementation; documentation addendum follows) |
-| Pass 03B: visual acceptance | NOT_RUN | Reserved for a separate PO-directed brief | Not started or authorized in the recorded checkpoint | — |
+| Pass 03A: bounded priority extension | Approximately 15:04–15:16 | Reporter priority, discovery/edit/image integration, two review fixes | Accepted in the subsequent Pass 03B brief; FUNCTIONAL_FREEZE authorized | `9068343` (implementation; documentation addendum follows) |
+| Pass 03B: UI enhancement | Resumed verification 16:56–17:19; earlier work interrupted | Shared shell, compact discovery, forms/auth/cards, local stress fixtures and visual checks | READY_FOR_REVIEW, scoped visual acceptance; see current checkpoint below | `44bb325` (implementation) |
 | Deployment and hosted demo verification | NOT_RUN | Hosted upload/Auth/demo checks and rehearsal | Not started or authorized in the recorded checkpoint | — |
 
 ## Pass 01 — Make it work
@@ -135,6 +135,8 @@ Disposition: **READY_FOR_REVIEW**. Recommend **FUNCTIONAL_FREEZE** after PO acce
 
 ## Current limits and next gate
 
+This historical limits section is superseded by the Pass 03B resume checkpoint below where applicable. Deployment remains a separate gate.
+
 - Final visual/keyboard acceptance belongs to separately authorized Pass 03B. Local HTTP evidence is not visual acceptance.
 - Local compatibility does not prove hosted compatibility; deployment and hosted verification remain NOT_RUN.
 - Abandoned/withdrawn Storage objects may remain physically stored but inaccessible. No automatic cleanup system or physical-erasure claim.
@@ -148,3 +150,15 @@ Next gate: PO acceptance of the integrated Pass 03A priority extension, followed
 ## Priority extension publication
 
 Tested implementation **`9068343f8c06934b40a3ca3dd8dec3593cb483a9`** pushed directly to main and matched remote main exactly; clean working tree verified before this documentation addendum. Final publication revision is recorded in the handoff/Git history. Elapsed approximately **12 minutes**, 15:04–15:16 Thailand, within the bounded target. **READY_FOR_REVIEW**; FUNCTIONAL_FREEZE recommended after PO acceptance. Pass 03B/deployment remain pending.
+
+## Pass 03B — Interrupted-work recovery and UI checkpoint
+
+The PO accepted the functional baseline and audit, authorized FUNCTIONAL_FREEZE and comprehensive UI refinement on main, and asked to resume after credits ran out. Most of the redesign existed uncommitted; it was inspected and preserved. Implementation revision: **`44bb325e9708efc9cde6e2feb133aa83d4107990`**. The publication commit containing this record follows it in main history.
+
+Delivered: stable campus route-group shell/content loading, dedicated auth layout/direct sign-in, responsive proportions and lighter typography, compact discovery with advanced count/reset, clearer report/priority/privacy sequence, accessible radios/shortcuts, card/support/service-response hierarchy, plain account/restricted-state copy, pending announcements, honest sidebar errors and local-only stress fixtures. Server contracts, roles, uploads, schema, dependencies and hosted content are unchanged.
+
+PASS: final lint/typecheck/17 native tests/build; production HTTP smoke and 25 UI HTML checks; guest plus seven actual role sessions for navigation/compose/review/owner-edit guards. Development HTML checks: 29 PASS. PO explicitly renewed a narrow local browser exception: six-size guest screenshots, desktop/mobile auth, long-text/multilingual/image/reviewer fixtures, keyboard priority and focus, filter reset, reduced-motion emulation and guest shell continuity in development/production. The first title at 320 ends at y=634.2 above navigation y=675.2. Production rejects `/ui-check`. Configured secret/demo-password scan of staged source passed.
+
+Remaining scoped limits: actual authenticated tablet shortcut capture, authenticated browser transition chain and repeated photo-preview/removal check are not claimed. CSS 200% zoom simulation passed, native OS/browser zoom NOT_RUN. New hosted mutation suites and deployment NOT_RUN. No fresh independent security review or production-readiness claim. Historical functional results retain their original provenance.
+
+Existing public reference evidence `team-report-page-4.png` contains personal Facebook details. Reported to PO; no evidence removal or history rewrite. Final report, required skill attribution, audit dispositions and captures: [pass03b-ui-checkpoint.md](pass03b-ui-checkpoint.md). Measured resume verification window about 23 minutes (16:56–17:19); earlier reading/interrupted-session elapsed unknown. **READY_FOR_REVIEW**; PO decides acceptance and any separate deployment stage.
