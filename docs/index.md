@@ -1,8 +1,9 @@
 # CampusFix — Execution index
-2026-12-11 | Team Warriors | Current pass: PASS 03A — FUNCTIONAL STABILIZATION
-Current status: READY_FOR_REVIEW; recommend FUNCTIONAL_FREEZE after PO acceptance. PO accepted Pass 02 at `99886e480642918c13d6bf7de6e51fe63991cf23` and authorized Pass 03A on main, including logical commits/pushes. Started approximately 13:55 Thailand; target 30–40 minutes, confirmed deadline 17:00. Pass 03B and deployment remain unauthorized. Historical results below are retained; latest Pass 03A evidence supersedes earlier pending headings.
+2026-12-11 | Team Warriors | Current pass: PASS 03A — BOUNDED PRIORITY EXTENSION
+Current status: READY_FOR_REVIEW; recommend FUNCTIONAL_FREEZE after PO acceptance of the integrated extension. PO accepted the independent PASS_WITH_NON_BLOCKING_NOTES verdict and authorized this final bounded feature extension on main, including commits/pushes. Started approximately 15:04 Thailand; target 10–15 minutes; confirmed deadline 17:00. Exact priority migration/regression batch separately approved. Earlier documentation changes/pass record preserved. Pass 03B and deployment remain unauthorized. Historical evidence retained below.
 
 ## Canonical references
+- [pass-record.md](pass-record.md): consolidated implemented-pass history, revisions, evidence and outstanding gates.
 - [research.md](research.md): evidence, source URLs, PD-01–11.
 - [project-spec.md](project-spec.md): scope, proposed contracts/architecture, AC01–10.
 - [implementation-plan.md](implementation-plan.md): proposed compressed three-pass timeboxes and lanes.
@@ -272,3 +273,37 @@ Evidence/credential files remain ignored: registration handoff, Auth/integrity/n
 - Tested implementation revision **`57e52bf48fe26e88931f778a2251507c11fe3d6e`** committed/pushed directly to main. Local HEAD and remote main matched exactly; working tree clean. This final documentation-only entry follows that implementation commit; final documentation revision is reported in the handoff/Git history.
 - Final source scan: zero exact validation-secret or all eight synthetic-account password matches across 26 candidate text files and client build assets. Explicit ignore checks passed for registration/Auth/integrity/navigation evidence; only `.env.example` is tracked. No credentials published. All 11 supplied image assets unchanged.
 - Final disposition **READY_FOR_REVIEW**; recommend **FUNCTIONAL_FREEZE** after PO acceptance. Approximately 24 minutes elapsed since 13:55, inside the 30-40 minute target; 2h41 until 17:00. Executed functional/security checks pass, with abandoned-object physical cleanup remaining an operational limitation. Manual visual acceptance, hosted upload/Auth verification and deployment remain NOT_RUN. Stop here; await separate PO Pass 03B/deployment instructions.
+
+## Pass 03A bounded priority extension — 2026-12-11, 15:04–15:15 Thailand (approximately)
+
+**READY_FOR_REVIEW.** PO accepted the independently reported PASS_WITH_NON_BLOCKING_NOTES verdict, then authorized this final bounded extension, main commits/pushes and the separate exact remote batch. This session did not repeat an independent review; all newly executed checks below are primary-agent evidence. The earlier uncommitted pass-record/index documentation is preserved and included. Final publication revision/time follows below.
+
+### Implemented scope and migration
+
+- Low/Medium/High issue priority, Medium only when omitted, invalid explicit values rejected; announcement priority remains null. Reporter assessment is explicitly labeled and independent of status and Stars. Native radio controls with descriptions on compose/owner edit, compact text indicator on cards/detail, existing pending/error/permissions preserved. Real image creation carries priority through the same trusted creation RPC.
+- Additive `20261211081500_campusfix_priority.sql` applied under the exact PO-approved batch. Existing issues backfilled Medium before the final issue/non-issue constraint; exact twelve curated issue IDs receive four High/four Medium/four Low priorities from `priority-data-plan.json`. Four announcements remain null. Earlier applied migrations unchanged.
+- Authorized safe projections include priority; priority filters run before pagination. Highest Priority sorts High/Medium/Low/announcements with existing descending created_at/id ties. Latest/support ordering unchanged. Owner editing keeps row locks/version checks and records prior priority; old four-argument edits preserve current priority. Academic priority edits require re-review and stale review remains rejected. No ownership/routing/privacy/assignment changes or new grants.
+- **CF-01 resolved:** dedicated Announcements omits Type/Priority and Highest Priority controls, normalizes incompatible priority query state; general feeds retain functional controls and URL pagination state.
+- **CF-02 resolved:** new shared `assert-unapproved.mjs` uses real newly created fixtures, authorized successful create/support/transition/moderate/edit/private-feed controls and exact 42501 denial assertions. `pass03-auth.mjs` replaces its missing-row mutation checks with this helper. The helper was actually executed by the priority suite; the entire registration/duplicate-signup suite was not rerun and no account was created. No curated post is mutated by these controls.
+
+### Actual evidence
+
+| Check | Status | Result |
+|---|---|---|
+| Remote identity/target/history | PASS | CLI 3.5.0, expected account `hlahtuntheinbatman12@gmail.com`, linked healthy `hackathon` / `hzjxeltklxfbgdlkspqz`; seven prior entries matched. Reported account mismatch was not reproduced. No login/logout/relink/upgrade. |
+| Migration/type verification | PASS | Preflight schema and remote dry run inspected; only approved 081500 file applied. Eight matching history entries, freshly generated types match, final remote dry run up to date. |
+| Priority live suite | PASS | 5/5 groups: default/explicit/invalid/announcement contract; owner/stale/cross-user/hidden/withdrawn edits; academic re-review and stale-publication protection; confidential isolation; priority filtering before multi-page results and deterministic ranking/ties; valid-fixture unapproved-member controls. |
+| Native app forms/rendering | PASS | Browserless actual Server Actions create Low then edit High; persisted DB/detail verified. Announcement type/priority controls absent under incompatible URL parameters; general filter controls rendered. Functional HTML evidence, not visual acceptance. |
+| Affected image/discovery suite | PASS | 10/10 Pass 02 groups rerun, including real JPEG/PNG/WebP uploads assigned Low/Medium/High with persisted priority assertions, near-3-MiB multipart, direct API and hidden/withdrawn Storage denial, discovery/edit/announcement routing. |
+| Core P0 integration | PASS | 13/13 groups rerun; roles/anonymity/membership/Star uniqueness/routing/status responses/resolution/reopen/announcements/confidential/academic/moderation/session persistence. |
+| Curated preservation | PASS | Private before/after snapshot proves all sixteen complete post rows except priority, support rows, issue responses/events and moderation history unchanged. Exact planned priorities confirmed; public feed restored to sixteen posts/five curated images. All new regression IDs soft-withdrawn through ordinary owner authorization. |
+| Authorization catalog | PASS | Zero domain tables without RLS, zero raw anon/authenticated/PUBLIC grants, zero PUBLIC CampusFix execution grants; private image bucket remains 3145728 bytes. |
+| Local quality | PASS | `npm.cmd run check`: ESLint, typecheck, 17/17 native tests, production build. Initial typecheck found a missing priority in a local typed fixture; corrected, full check rerun successfully. Subsequent added form test separately linted and executed. |
+| HTTP / secrets | PASS | Health/Home smoke; exact server-secret/eight-account password scan across 24 candidate files and client assets found zero matches; credentials/evidence ignored. Candidate files valid UTF-8; diff check passed. |
+| Visual/hosted acceptance | NOT_RUN | Manual desktop/mobile/keyboard and hosted behavior remain separate Pass 03B/deployment gates. No browser automation or deployment. |
+
+A preflight `supabase db push --dry-run` omitted `--remote` and failed to connect to the stopped local stack; corrected once to the explicit remote target. No local or remote mutation occurred from that failed dry run. The shell command `supabase.cmd` was unavailable; the installed `supabase.exe` was located and reused. Neither was an authentication failure. Installed Next forms documentation was consulted using its actual app/guides/forms.md path.
+
+Skill used: **Modern Web Guidance**, cached version 1.0.4, telemetry disabled; `npx.cmd --offline modern-web-guidance@1.0.4 search 'accessible select controls' --skill-version 2026_12_03-43a3eefc`, then `retrieve forms`. Applied native labeled radios, descriptions, explicit GET filter submission and existing pending/error states. CLI retrieval succeeded. No new dependency or visual redesign. Gemini/Emil/Break UI reserved for Pass 03B.
+
+Remaining limits: hands-on visual and hosted verification NOT_RUN; existing inaccessible abandoned Storage objects and server-attestation limitations remain as previously documented. No new observed functional blocker. No new accounts, approval/role changes, Auth configuration, physical deletion, emergency/SLA/notification features or automatic priority escalation. Recommend FUNCTIONAL_FREEZE after PO acceptance; do not auto-start Pass 03B/deployment.

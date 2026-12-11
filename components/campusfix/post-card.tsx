@@ -19,6 +19,7 @@ export async function PostCard({ post, review = false, privateDetails = false }:
       {post.status&&<span className={`status-label status-${post.status}`}><StatusIcon size={15} strokeWidth={2.3}/>{status}</span>}
     </header>
     <h2 id={`title-${post.id}`}><Link href={`/posts/${post.id}`}>{post.title}</Link></h2>
+    {post.type==='issue'&&post.priority&&<p className={`reported-priority priority-${post.priority}`} title="Reporter's assessment of urgency">Reported priority: {post.priority}</p>}
     <p className="post-body">{post.body}</p>
     {post.location&&<p className="post-location"><MapPin size={15}/>{post.location}</p>}
     {(post.visibility==='confidential'||post.moderation!=='published'||post.withdrawn)&&<p className="post-status">{post.withdrawn?'Withdrawn':post.visibility==='confidential'?'Confidential':''}{!post.withdrawn&&post.moderation!=='published'?` · ${post.moderation}`:''}</p>}
@@ -26,7 +27,8 @@ export async function PostCard({ post, review = false, privateDetails = false }:
     {details?.error && <p className="form-error">{details.error}</p>}
     {details?.notes?.lastDecision && <p>Last review: {details.notes.lastDecision.action} · {details.notes.lastDecision.reason}</p>}
     {!!details?.notes?.flagReasons.length && <p>Flag reasons: {details.notes.flagReasons.map(reason => reason.replaceAll('_', ' ')).join(', ')}</p>}
-    {post.response && <section className="staff-response" aria-label="Latest staff response"><div><MessageSquareText size={17}/><strong>Service update · {post.response.authorLabel}</strong></div><p className="post-body">{post.response.body}</p><time dateTime={post.response.createdAt}>{new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok' }).format(new Date(post.response.createdAt))}</time></section>}
+    {post.response && <section className="staff-response" aria-label="Latest staff response"><div><MessageSquareText size={17}/><strong>Service update · {post.response.authorLabel}</strong></div>{post.type==='issue'&&post.priority&&<p className={`reported-priority priority-${post.priority}`} title="Reporter's assessment of urgency">Reported priority: {post.priority}</p>}
+    <p className="post-body">{post.response.body}</p><time dateTime={post.response.createdAt}>{new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok' }).format(new Date(post.response.createdAt))}</time></section>}
     <div className="post-actions">
       {can('star') ? <ActionForm star action={interact} label={`${post.viewerHasStar?'Supported':'Support'} · ${post.starCount}`} pressed={post.viewerHasStar}><Hidden name="id" value={post.id} /><Hidden name="action" value="star" /><Hidden name="supported" value={String(!post.viewerHasStar)} /></ActionForm>:post.type==='issue'&&post.visibility==='public'&&post.moderation==='published'&&<p className="public-support">{post.starCount} {post.starCount===1?'Star':'Stars'} of support</p>}
       {can('edit')&&<Link className="text-action" href={`/posts/${post.id}/edit`}>Edit post</Link>}

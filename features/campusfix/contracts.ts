@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+export const priorities = ['low', 'medium', 'high'] as const;
 export const roles = ['student', 'teacher', 'staff', 'office'] as const;
 export const categories = [
   ['dorm-electrical', 'Dormitory', 'Electrical & appliances', 'dorm-maintenance', true],
@@ -25,7 +26,7 @@ const text = (min: number, max: number) => z.string().trim().min(min).max(max);
 export const registrationInput = z.object({ email: z.email().max(254), password: z.string().min(8).max(128), displayName: text(1, 60) });
 export const issueInput = z.object({
   category: z.string(), location: z.string().default(''), title: text(3, 100), body: text(10, 1500),
-  anonymous: z.boolean(), confidential: z.boolean(),
+  anonymous: z.boolean(), confidential: z.boolean(), priority: z.enum(priorities).default('medium'),
 }).superRefine((value, ctx) => {
   const category = categories.find(c => c[0] === value.category);
   const location = locations.find(l => l[0] === value.location);
@@ -35,6 +36,7 @@ export const issueInput = z.object({
   }
 });
 export const announcementInput = z.object({
+  priority: z.never().optional(),
   category: z.enum(['academic', 'service', 'administrative']), audience: z.enum(['all', ...roles]),
   title: text(3, 100), body: text(10, 1500),
 });
@@ -45,6 +47,7 @@ export const transitionInput = z.object({
 export const postCardSchema = z.object({
   id: z.uuid(), type: z.enum(['issue', 'announcement']), title: z.string(), body: z.string(),
   category: z.string(), location: z.string().nullable(), authorLabel: z.string(), role: z.enum(roles),
+  priority: z.enum(priorities).nullable().default(null),
   status: z.enum(['open', 'in_progress', 'resolved']).nullable(), moderation: z.enum(['pending', 'published', 'hidden']),
   visibility: z.enum(['public', 'confidential']), createdAt: z.string(), starCount: z.number().int().nonnegative(),
   viewerHasStar: z.boolean(), allowedActions: z.array(z.enum(['star', 'flag', 'respond', 'resolve', 'reopen', 'moderate', 'publish', 'edit', 'withdraw'])),

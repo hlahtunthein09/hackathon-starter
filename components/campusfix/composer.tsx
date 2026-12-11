@@ -4,6 +4,7 @@ import Image from 'next/image';
 import {ImagePlus,X} from 'lucide-react';
 import { categories, locations, roles } from '@/features/campusfix/contracts';
 import { createPost } from '@/features/campusfix/actions';
+import { PriorityField } from './priority-field';
 import { ActionForm } from './action-form';
 
 export function Composer({ role,initialType='issue' }: { role: typeof roles[number];initialType?:string }) {
@@ -21,6 +22,7 @@ export function Composer({ role,initialType='issue' }: { role: typeof roles[numb
     <ActionForm key={type} action={createPost} label={type === 'issue' ? 'Submit issue' : 'Publish announcement'} pendingLabel={preview?'Validating and uploading…':'Saving…'}>
       <input type="hidden" name="type" value={type} />
       {type === 'issue' ? <>
+        <PriorityField/>
         <label>Category<select name="category" value={category} onChange={event => {setCategory(event.target.value);clearImage();}}>{['Dormitory','University'].map(group => <optgroup key={group} label={group}>{categories.filter(c => c[1] === group).map(c => <option key={c[0]} value={c[0]}>{c[2]}</option>)}</optgroup>)}</select></label>
         <label>Public building / shared area {selected[4] ? '(required)' : '(optional)'}<select name="location" key={selected[1]} required={selected[4]}><option value="">Choose a sample location</option>{locations.filter(l => l[2] === selected[1]).map(l => <option key={l[0]} value={l[0]}>{l[1]}</option>)}</select></label>
         <p className="muted">Sample service route: {selected[3]}. Routing is in-app discovery, not external delivery.</p>

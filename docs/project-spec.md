@@ -1,6 +1,6 @@
 # KBU CampusFix — Product and technical specification
 v1.0 | 2026-12-11 | Team Warriors | Challenge: Life at KBU
-Status: Pass 01 and Pass 02 accepted by PO; Pass 03A functional stabilization authorized in chat. Remote mutations require a separately approved exact batch. Read AGENTS.md, DESIGN.md and implementation-plan.md. Research provenance and PD-01–11: research.md.
+Status: Pass 01/02 accepted; PO accepted the independent Pass 03A PASS_WITH_NON_BLOCKING_NOTES verdict and authorized the bounded priority extension before FUNCTIONAL_FREEZE. Remote mutations require a separately approved exact batch. Read AGENTS.md, DESIGN.md and implementation-plan.md. Research provenance and PD-01–11: research.md.
 
 ## 1. Outcome and scope
 A real, responsive role-based campus social platform where users report categorized issues, find relevant posts, support issues, receive responsible-staff updates, confirm resolution and discover targeted announcements. Public safe content is readable by guests. Sensitive complaints are restricted. Not a university-operated system or emergency service.
@@ -19,7 +19,7 @@ PO accepted Pass 01 at `405d3188f7b780a8f6006dfe2bcc2e5a732e91d9` and authorized
 
 PO requires real optional one-image uploads for eligible ordinary public issues: JPEG/PNG/WebP, 3 MiB (3,145,728 bytes; displayed as 3 MB) maximum, actual server-side decoding and sanitized WebP output, ownership/approval/visibility enforced in DB and private Storage. No confidential/academic uploads. Preview, removal, pending/error handling and persisted feed/detail images. Curated assets remain synthetic demo content only. Email confirmation is disabled for the dedicated hackathon project by PO authorization; email/password remains, and an email address is not verified university identity. New accounts default to unapproved Student.
 
-Owner edits accept title/body only, retain routing/role/anonymity/visibility and support/audit history, use version checks and send academic edits back to review. Withdrawal is confirmed, audited and removes public access; no physical deletion. Discovery filters run before 12-item pagination, with created_at/id tie-breaks for latest and support sorting.
+Owner edits accept title/body and issue priority, retain routing/role/anonymity/visibility and support/audit history, use version checks and send academic edits back to review. Withdrawal is confirmed, audited and removes public access; no physical deletion. Discovery filters run before 12-item pagination, with created_at/id tie-breaks for latest and support sorting.
 
 ## 2. Actors and onboarding
 - Guest: no session; read safe published public posts, not relevant/private feed or any writes.
@@ -133,3 +133,11 @@ Proposed routes: `/` Home; `/relevant`; `/my-posts`; `/posts/new`; `/posts/[id]`
 - AC10: all P0 journeys integrated with actual DB; lint/typecheck/tests/build; deployed HTTP smoke; desktop/mobile manual checks, keyboard focus/contrast/state labels, no secrets in public repo. Mocked/unrun checks labelled honestly.
 
 Release blocker: wrong target, auth/role bypass, private identity/content disclosure, lost persistence, unsafe public sensitive content or broken golden path. Disable affected capability if unresolved with PO decision; never present incomplete scope as complete. Demo uses fictional accounts/data, labelled prototype. No production readiness claim.
+
+## PO-approved bounded priority extension — Pass 03A
+
+Issue reports have Low (minor inconvenience), Medium (meaningful disruption to normal campus activities; default) or High (requires prompt attention) priority. This is the reporter's assessment, not an institutional assessment. Priority is independent of resolution status and Stars; no automatic escalation, emergency dispatch, SLA, notifications or staff reassessment. Announcements have no priority. Confidential priority follows existing restricted access.
+
+Owner priority edits use the existing edit/version/lifecycle authorization. Academic priority edits return to independent review; stale publication stays denied. Trusted ownership, routing, category, location, anonymity and visibility remain immutable. Discovery filters priority before 12-item pagination; Highest Priority sorts High, Medium, Low, then announcements, with descending creation time and ID tie-breaks. Latest and Most Supported remain unchanged. Dedicated Announcements hides Type and Priority controls and normalizes incompatible priority URL state.
+
+Only exact IDs in priority-data-plan.json receive curated priority assignments: four High, four Medium, four Low issues; four announcements remain null. Existing content, authors, Stars, status, images and response history are preserved. The additive 20261211081500_campusfix_priority.sql and user-scoped regression batch received separate explicit PO authorization. Earlier applied migrations remain immutable.

@@ -246,6 +246,7 @@ export type Database = {
           post_id: string
           prior_body: string
           prior_moderation: string
+          prior_priority: string | null
           prior_title: string
         }
         ComputedFields: never
@@ -257,6 +258,7 @@ export type Database = {
           post_id: string
           prior_body: string
           prior_moderation: string
+          prior_priority?: string | null
           prior_title: string
         }
         Update: {
@@ -267,6 +269,7 @@ export type Database = {
           post_id?: string
           prior_body?: string
           prior_moderation?: string
+          prior_priority?: string | null
           prior_title?: string
         }
         Relationships: [
@@ -357,6 +360,7 @@ export type Database = {
           location_id: string | null
           moderation: string
           owner_id: string
+          priority: string | null
           reviewed_at: string | null
           status: string | null
           title: string
@@ -383,6 +387,7 @@ export type Database = {
           location_id?: string | null
           moderation: string
           owner_id: string
+          priority?: string | null
           reviewed_at?: string | null
           status?: string | null
           title: string
@@ -406,6 +411,7 @@ export type Database = {
           location_id?: string | null
           moderation?: string
           owner_id?: string
+          priority?: string | null
           reviewed_at?: string | null
           status?: string | null
           title?: string
@@ -622,15 +628,26 @@ export type Database = {
         Args: { p_filters?: Json; p_id?: string; p_mode?: string }
         Returns: Json
       }
-      campusfix_edit: {
-        Args: {
-          p_body: string
-          p_id: string
-          p_title: string
-          p_version: number
-        }
-        Returns: undefined
-      }
+      campusfix_edit:
+        | {
+            Args: {
+              p_body: string
+              p_id: string
+              p_title: string
+              p_version: number
+            }
+            Returns: undefined
+          }
+        | {
+            Args: {
+              p_body: string
+              p_id: string
+              p_priority: string
+              p_title: string
+              p_version: number
+            }
+            Returns: undefined
+          }
       campusfix_feed: {
         Args: { p_id?: string; p_mode?: string; p_offset?: number }
         Returns: Json

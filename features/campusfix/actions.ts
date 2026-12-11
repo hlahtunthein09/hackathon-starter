@@ -53,7 +53,7 @@ export async function createPost(_: ActionState, form: FormData): Promise<Action
     const { client, viewer,actorId } = await member();
     const kind = value(form, 'type');
     if (value(form, 'synthetic') !== 'on') return { error: 'Confirm that this is synthetic demo content.' };
-    const raw = { category: value(form, 'category'), title: value(form, 'title'), body: value(form, 'body'), location: value(form, 'location'), anonymous: form.get('anonymous') === 'on', confidential: form.get('confidential') === 'on', audience: value(form, 'audience') };
+    const raw = { ...(form.has('priority')?{priority:value(form,'priority')}:{}), category: value(form, 'category'), title: value(form, 'title'), body: value(form, 'body'), location: value(form, 'location'), anonymous: form.get('anonymous') === 'on', confidential: form.get('confidential') === 'on', audience: value(form, 'audience') };
     if (kind !== 'issue' && kind !== 'announcement') return { error: 'Choose a valid post type.' };
     const input = kind === 'issue' ? issueInput.safeParse(raw) : announcementInput.safeParse(raw);
     if (!input.success) return { error: input.error.issues.map(i => i.message).join(' ') };
@@ -109,8 +109,8 @@ export async function editPost(_:ActionState,form:FormData):Promise<ActionState>
  let id:string;
  try {
  const {client}=await member();
- const input=editInput.parse({id:value(form,'id'),version:value(form,'version'),title:value(form,'title'),body:value(form,'body')});
- const result=await client.rpc('campusfix_edit',{p_id:input.id,p_version:input.version,p_title:input.title,p_body:input.body});
+ const input=editInput.parse({id:value(form,'id'),version:value(form,'version'),title:value(form,'title'),body:value(form,'body'),...(form.has('priority')?{priority:value(form,'priority')}:{})});
+ const result=await client.rpc('campusfix_edit',{p_id:input.id,p_version:input.version,p_title:input.title,p_body:input.body,...(input.priority?{p_priority:input.priority}:{})});
  if(result.error)return {error:'Edit was not saved. Refresh the post and check your permissions. Academic edits require renewed review.'};
  id=input.id;refreshFeeds();
  }catch{return {error:'Check the title and description, then try again.'};}
