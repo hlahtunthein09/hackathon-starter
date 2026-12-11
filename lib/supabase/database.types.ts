@@ -654,6 +654,15 @@ export type Database = {
       }
       campusfix_image_path: { Args: { p_id: string }; Returns: string }
       campusfix_moderate: {
+        Args: {
+          p_action: string
+          p_id: string
+          p_reason: string
+          p_version: number
+        }
+        Returns: undefined
+      }
+      campusfix_moderate_legacy: {
         Args: { p_action: string; p_id: string; p_reason: string }
         Returns: undefined
       }

@@ -21,7 +21,7 @@ for(let index=0;index<demoContent.length;index++){
  const input={type:spec.type??'issue',category:spec.category,location:spec.location??'',title:spec.title,body:spec.body,anonymous:spec.anonymous??false,confidential:false,...(spec.audience?{audience:spec.audience}:{})};
  const c=clients[spec.actor];const id=await ok(c,'campusfix_create',{p_input:input});
  saved.posts.push({index,id,actor:spec.actor});await writeFile(file,JSON.stringify(saved,null,2),{mode:0o600});
- if(spec.review)await ok(clients.moderator,'campusfix_moderate',{p_id:id,p_action:'publish',p_reason:'Fictional constructive process suggestion; no individual named.'});
+ if(spec.review)await ok(clients.moderator,'campusfix_moderate',{p_id:id,p_version:0,p_action:'publish',p_reason:'Fictional constructive process suggestion; no individual named.'});
  for(const supporter of spec.stars??[])await ok(clients[supporter],'campusfix_support',{p_id:id,p_supported:true});
  if(spec.response)await ok(clients.staff,'campusfix_transition',{p_id:id,p_expected:'open',p_next:'in_progress',p_response:spec.response});
  if(spec.state==='resolved')await ok(c,'campusfix_transition',{p_id:id,p_expected:spec.response?'in_progress':'open',p_next:'resolved'});

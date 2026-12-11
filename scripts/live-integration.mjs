@@ -11,12 +11,14 @@ if (!process.argv.includes('--authorized') || !url || new URL(url).hostname !== 
 const actors = JSON.parse(await readFile('.env.campusfix-demo.json', 'utf8'));
 assert.equal(actors.projectRef, ref);
 const clients = {};
+const createdRecords = new Map();
 const evidence = { projectRef: ref, startedAt: new Date().toISOString(), checks: [], records: {} };
 const client = () => createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 const guest = client();
 async function ok(c, fn, args = {}) {
   const { data, error } = await c.rpc(fn, args);
   if (error) throw new Error(`${fn} failed (${error.code}): ${error.message}`);
+  if(fn==='campusfix_create'&&typeof data==='string')createdRecords.set(data,c);
   return data;
 }
 async function denied(c, fn, args = {}) {
@@ -139,8 +141,8 @@ try {
     await denied(b,'campusfix_support',{p_id:confidential,p_supported:true});
     await denied(b,'campusfix_flag',{p_id:confidential,p_reason:'unrelated'});
     await denied(staff,'campusfix_transition',{p_id:confidential,p_expected:'open',p_next:'in_progress',p_response:'Synthetic unauthorized response.'});
-    await denied(moderator,'campusfix_moderate',{p_id:confidential,p_action:'publish',p_reason:'Synthetic denied publication.'});
-    await ok(moderator,'campusfix_moderate',{p_id:confidential,p_action:'keep',p_reason:'Synthetic confidential feedback reviewed; retained privately.'});
+    await denied(moderator,'campusfix_moderate',{p_id:confidential,p_version:0,p_action:'publish',p_reason:'Synthetic denied publication.'});
+    await ok(moderator,'campusfix_moderate',{p_id:confidential,p_version:0,p_action:'keep',p_reason:'Synthetic confidential feedback reviewed; retained privately.'});
     assert.equal((await feed(guest,'home',confidential)).length,0);
     const note = await ok(a,'campusfix_private_notes',{p_id:confidential}); assert.equal(note.lastDecision.action,'keep'); assert.deepEqual(note.flagReasons,[]);
   });
@@ -148,8 +150,8 @@ try {
     academic = await ok(a,'campusfix_create',{p_input:{...issueInput,category:'uni-academic',location:'',title:'Synthetic constructive academic feedback'}});
     evidence.records.academic = academic;
     assert.equal((await feed(guest,'home',academic)).length,0);
-    await denied(a,'campusfix_moderate',{p_id:academic,p_action:'publish',p_reason:'Synthetic self-review denied.'});
-    await ok(moderator,'campusfix_moderate',{p_id:academic,p_action:'publish',p_reason:'Synthetic feedback is constructive and contains no personal allegations.'});
+    await denied(a,'campusfix_moderate',{p_id:academic,p_version:0,p_action:'publish',p_reason:'Synthetic self-review denied.'});
+    await ok(moderator,'campusfix_moderate',{p_id:academic,p_version:0,p_action:'publish',p_reason:'Synthetic feedback is constructive and contains no personal allegations.'});
     assert.equal((await feed(guest,'home',academic)).length,1);
   });
   await check('Flag/keep/reflag/hide lifecycle; no automatic hide; ordinary moderation denied', async () => {
@@ -160,13 +162,13 @@ try {
     await ok(b,'campusfix_flag',{p_id:flagged,p_reason:'wrong_category'});
     assert.equal((await feed(guest,'home',flagged)).length,1);
     assert.equal((await feed(moderator,'review',flagged)).length,1);
-    await denied(b,'campusfix_moderate',{p_id:flagged,p_action:'hide',p_reason:'Synthetic unauthorized action.'});
-    await ok(moderator,'campusfix_moderate',{p_id:flagged,p_action:'keep',p_reason:'Synthetic review: keep public.'});
+    await denied(b,'campusfix_moderate',{p_id:flagged,p_version:0,p_action:'hide',p_reason:'Synthetic unauthorized action.'});
+    await ok(moderator,'campusfix_moderate',{p_id:flagged,p_version:0,p_action:'keep',p_reason:'Synthetic review: keep public.'});
     assert.equal((await feed(moderator,'review')).some(p=>p.id===flagged),false);
     await ok(b,'campusfix_flag',{p_id:flagged,p_reason:'private_info'});
     assert.equal((await feed(moderator,'review')).some(p=>p.id===flagged),true);
     const notes = await ok(moderator,'campusfix_private_notes',{p_id:flagged}); assert.deepEqual(notes.flagReasons,['private_info']);
-    await ok(moderator,'campusfix_moderate',{p_id:flagged,p_action:'hide',p_reason:'Synthetic moderation visibility test.'});
+    await ok(moderator,'campusfix_moderate',{p_id:flagged,p_version:0,p_action:'hide',p_reason:'Synthetic moderation visibility test.'});
     for (const c of [guest,b,staff]) assert.equal((await feed(c,'home',flagged)).length,0);
     assert.equal((await feed(a,'mine',flagged))[0].moderation,'hidden');
     await denied(b,'campusfix_support',{p_id:flagged,p_supported:true});
@@ -179,7 +181,7 @@ try {
     const cookie = Array.from(jar,([name,value])=>`${name}=${value}`).join('; ');
     const base = process.env.CAMPUSFIX_BASE_URL ?? 'http://localhost:3000';
     for (let i=0;i<2;i++) { const r=await fetch(`${base}/my-posts`,{headers:{cookie}});assert.equal(r.status,200);const html=await r.text();assert.ok(html.includes('Synthetic confidential academic feedback'));assert.ok(html.includes('My Posts')); }
-    const anonymousDetail = await fetch(`${base}/posts/${confidential}`); assert.equal(anonymousDetail.status,404);
+    const anonymousDetail = await fetch(`${base}/posts/${confidential}`),privateHtml=await anonymousDetail.text();assert.ok(anonymousDetail.status===404||(anonymousDetail.status===200&&privateHtml.includes('NEXT_HTTP_ERROR_FALLBACK;404')));assert.ok(!privateHtml.includes('Synthetic confidential academic feedback'),'No confidential payload in streamed not-found response');
     const publicFeed = await fetch(base); assert.equal(publicFeed.status,200);const html=await publicFeed.text();assert.ok(!html.includes('Synthetic confidential academic feedback'));assert.ok(html.includes('Synthetic student office notice'));
     const persisted = await fetch(`${base}/posts/${issue}`);assert.equal(persisted.status,200);const issueHtml=await persisted.text();assert.ok(issueHtml.includes('resolved'));assert.ok(issueHtml.includes('Synthetic maintenance: acknowledged for inspection.'));
     const logout=await ssr.auth.signOut();assert.equal(logout.error,null);
@@ -189,4 +191,8 @@ try {
   console.log(`PASS: ${evidence.checks.length} live integration groups. Credentials and detailed evidence remain ignored locally.`);
 } catch(error) {
   console.error(`FAIL: ${error.message}`); process.exitCode=1;
+} finally {
+  let withdrawn=0;
+  for(const [id,c]of createdRecords){const result=await c.rpc('campusfix_feed',{p_mode:'mine',p_id:id});const p=result.data?.[0];if(result.error||!p){process.exitCode=1;continue;}if(!p.withdrawn){const r=await c.rpc('campusfix_withdraw',{p_id:id,p_version:p.version});if(r.error)process.exitCode=1;else withdrawn++;}}
+  evidence.cleanup={exactCreatedIds:[...createdRecords.keys()],withdrawn};await writeFile('.env.campusfix-live-evidence.json',JSON.stringify(evidence,null,2),{mode:0o600});console.log('Exact newly created Pass01 regression records soft-withdrawn; curated content preserved.');
 }

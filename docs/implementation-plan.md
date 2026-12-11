@@ -2,6 +2,12 @@
 2026-12-11 | Proposed compressed event plan | PO approval required before each pass and remote write.
 Read AGENTS.md and project-spec.md. Keep original engineering principles; event-specific timeboxes below replace the original 8h schedule only after PO approval. No per-feature ExecPlans or repeated approval loops.
 
+## Current execution override - Pass 03A
+
+PO accepted Pass 02 revision `99886e480642918c13d6bf7de6e51fe63991cf23`. Pass 03A started approximately 13:55 Thailand with a 30-40 minute target. Main only, logical commits/pushes authorized. Functional stabilization, no speculative visual changes; Pass 03B and deployment require their own PO decision. One primary source/migration owner; one bounded read-only security review. Confirmed deadline 17:00, protect remaining visual/deployment/submission time.
+
+Scope: consistent 3 MiB image input/output/reservation/bucket/RPC limits with 4 MiB multipart envelope; real signup/default-role/unapproved-member evidence; existing integration suites, direct API and conflict tests; stale/null inputs and high-priority defects; truthful final evidence. PO separately authorized only `20261211070500_campusfix_stabilization.sql`, actual type generation, one retained unapproved fictional registration account, fictional regression records and exact new-ID soft cleanup. No reset, approval/privilege changes, account deletion, Auth config changes or deployment. Existing applied migrations and 16 curated posts preserved. Historical plan below retained.
+
 ## Current execution override — Pass 02
 
 PO accepted Pass 01 at `405d3188f7b780a8f6006dfe2bcc2e5a732e91d9`; Pass 02 authorized approximately 12:56 Thailand with a 90-minute target, confirmed 17:00 deadline. One primary agent owns implementation, shared files and migrations directly on main; a bounded read-only independent security review is permitted. Logical commits/pushes authorized, no branch/PR/deploy/Pass 03 automatically. Historical proposed lanes and pending authorizations below are superseded, not erased.

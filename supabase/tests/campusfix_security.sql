@@ -29,7 +29,7 @@ do $$ begin
  begin update campusfix.members set role='office'; raise exception 'Role escalation succeeded'; exception when insufficient_privilege then null; end;
  begin perform * from campusfix.posts; raise exception 'Raw post read succeeded'; exception when insufficient_privilege then null; end;
  begin perform public.campusfix_create('{"type":"announcement","category":"administrative","audience":"all","title":"Spoof","body":"Synthetic unauthorized notice."}'); raise exception 'Publisher spoof succeeded'; exception when insufficient_privilege then null; end;
- begin perform public.campusfix_moderate(current_setting('campusfix.test.issue')::uuid,'hide','Synthetic reason'); raise exception 'Ordinary moderation succeeded'; exception when insufficient_privilege then null; end;
+ begin perform public.campusfix_moderate(current_setting('campusfix.test.issue')::uuid,'hide','Synthetic reason',0); raise exception 'Ordinary moderation succeeded'; exception when insufficient_privilege then null; end;
 end $$;
 select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',true);
 select public.campusfix_support(current_setting('campusfix.test.issue')::uuid,true);
@@ -76,9 +76,9 @@ select set_config('request.jwt.claim.sub','44444444-4444-4444-8444-444444444444'
 do $$ begin
  if public.campusfix_private_notes(current_setting('campusfix.test.issue')::uuid)->'flagReasons' <> '["private_info"]'::jsonb then raise exception 'Review reason missing'; end if;
  if jsonb_array_length(public.campusfix_feed('review',current_setting('campusfix.test.private')::uuid))<>1 then raise exception 'Independent private review failed'; end if;
- begin perform public.campusfix_moderate(current_setting('campusfix.test.private')::uuid,'publish','Synthetic review'); raise exception 'Confidential published'; exception when insufficient_privilege then null; end;
+ begin perform public.campusfix_moderate(current_setting('campusfix.test.private')::uuid,'publish','Synthetic review',0); raise exception 'Confidential published'; exception when insufficient_privilege then null; end;
 end $$;
-select public.campusfix_moderate(current_setting('campusfix.test.issue')::uuid,'hide','Synthetic private information review.');
+select public.campusfix_moderate(current_setting('campusfix.test.issue')::uuid,'hide','Synthetic private information review.',0);
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
 do $$ begin
  if public.campusfix_private_notes(current_setting('campusfix.test.issue')::uuid)->'lastDecision'->>'reason'<>'Synthetic private information review.' then raise exception 'Owner review reason missing'; end if;

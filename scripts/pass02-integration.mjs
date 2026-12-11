@@ -27,9 +27,9 @@ async function submitImage(bytes,mime,title,changes={},actor='studentA'){
  for(const tag of form.matchAll(/<input\b[^>]*>/g)){const name=/name="([^"]*)"/.exec(tag[0])?.[1],value=/value="([^"]*)"/.exec(tag[0])?.[1];if(name?.startsWith('$ACTION'))data.append(decode(name),decode(value??''));}
  for(const[n,v]of Object.entries({...input,title,anonymous:'on',synthetic:'on',...changes}))if(v!==false)data.set(n,String(v));
  data.set('image',new File([bytes],`synthetic.${mime.split('/')[1]}`,{type:mime}));
- const result=await fetch(`${base}/posts/new`,{method:'POST',headers:{cookie:cookie(actor),origin:base},body:data,redirect:'manual'});
+ const request=new Request(`${base}/posts/new`,{method:'POST',headers:{cookie:cookie(actor),origin:base},body:data,redirect:'manual'});const payloadBytes=(await request.clone().arrayBuffer()).byteLength;assert.ok(payloadBytes<4*1024*1024,'Multipart stays below configured 4 MiB request envelope');const result=await fetch(request);
  const location=result.headers.get('location');
- if(result.status===303&&location?.includes('created=')){const id=new URL(location,base).searchParams.get('created');records.push(id);await save();return {id};}
+ if(result.status===303&&location?.includes('created=')){const id=new URL(location,base).searchParams.get('created');records.push(id);await save();return {id,payloadBytes};}
  return {status:result.status,html:await result.text()};
 }
 try{
@@ -44,7 +44,7 @@ try{
   const supported=(await discover(guest,'home',{sort:'supported'})).posts;assert.ok(supported.every((p,i)=>!i||supported[i-1].starCount>=p.starCount));
   const privateId=await create(a,{confidential:true,title:'Synthetic hidden keyword isolation'});
   for(const c of [guest,b,staff]){const r=await discover(c,'home',{q:'Synthetic hidden keyword isolation'});assert.deepEqual(r,{posts:[],hasMore:false});}
-  assert.equal((await one(moderator,'review',privateId)).visibility,'confidential');await rpc(moderator,'campusfix_moderate',{p_id:privateId,p_action:'keep',p_reason:'Fictional private review completed.'});assert.equal((await one(moderator,'review',privateId)).id,privateId);
+  assert.equal((await one(moderator,'review',privateId)).visibility,'confidential');await rpc(moderator,'campusfix_moderate',{p_id:privateId,p_version:0,p_action:'keep',p_reason:'Fictional private review completed.'});assert.equal((await one(moderator,'review',privateId)).id,privateId);
   for(const mode of ['home','relevant','mine']){const r=await discover(mode==='home'?guest:a,mode,{q:'fan'});assert.ok(r.posts.every(p=>(p.title+' '+p.body).toLowerCase().includes('fan')));}
   await denied(guest,'campusfix_discover',{p_mode:'mine'});await denied(a,'campusfix_discover',{p_filters:{sort:'untrusted'}});
  });
@@ -57,9 +57,9 @@ try{
   await rpc(b,'campusfix_support',{p_id:id,p_supported:false});assert.equal((await one(guest,'home',id)).starCount,0);await rpc(b,'campusfix_support',{p_id:id,p_supported:true});
   await denied(a,'campusfix_edit',{p_id:id,p_version:0,p_title:'Stale title attempt',p_body:input.body});
   await denied(b,'campusfix_withdraw',{p_id:id,p_version:1});
-  await denied(unmatched,'campusfix_transition',{p_id:id,p_expected:'open',p_next:'in_progress',p_response:input.body});await denied(b,'campusfix_moderate',{p_id:id,p_action:'hide',p_reason:'Unauthorized moderation attempt.'});
+  await denied(unmatched,'campusfix_transition',{p_id:id,p_expected:'open',p_next:'in_progress',p_response:input.body});await denied(b,'campusfix_moderate',{p_id:id,p_version:0,p_action:'hide',p_reason:'Unauthorized moderation attempt.'});
   await rpc(staff,'campusfix_transition',{p_id:id,p_expected:'open',p_next:'in_progress',p_response:'Fictional maintenance acknowledged for regression.'});await rpc(a,'campusfix_transition',{p_id:id,p_expected:'in_progress',p_next:'resolved'});assert.equal((await one(guest,'home',id)).status,'resolved');await rpc(a,'campusfix_transition',{p_id:id,p_expected:'resolved',p_next:'open'});assert.equal((await one(guest,'home',id)).status,'open');
-  const academic=await create(a,{category:'uni-academic',location:'',title:'Synthetic constructive course workflow'});await rpc(moderator,'campusfix_moderate',{p_id:academic,p_action:'publish',p_reason:'Nonidentifying fictional process feedback.'});assert.ok(await one(guest,'home',academic));await rpc(a,'campusfix_edit',{p_id:academic,p_version:0,p_title:'Synthetic revised course workflow',p_body:input.body});assert.equal(await one(guest,'home',academic),undefined);assert.equal((await one(moderator,'review',academic)).moderation,'pending');
+  const academic=await create(a,{category:'uni-academic',location:'',title:'Synthetic constructive course workflow'});await rpc(moderator,'campusfix_moderate',{p_id:academic,p_version:0,p_action:'publish',p_reason:'Nonidentifying fictional process feedback.'});assert.ok(await one(guest,'home',academic));await rpc(a,'campusfix_edit',{p_id:academic,p_version:0,p_title:'Synthetic revised course workflow',p_body:input.body});assert.equal(await one(guest,'home',academic),undefined);assert.equal((await one(moderator,'review',academic)).moderation,'pending');
  });
  await check('Unattested reservations, arbitrary direct uploads and raw private tables denied',async()=>{
   await denied(a,'campusfix_create_with_image',{p_input:input,p_nonce:randomUUID(),p_hash:'a'.repeat(64),p_size:12,p_signature:'b'.repeat(64)});
@@ -76,6 +76,7 @@ try{
   for(const c of [a,b])await denied(c,'campusfix_finish_image',{p_id:draft.postId,p_width:12,p_height:12,p_signature:'0'.repeat(64)});
   await rpc(a,'campusfix_withdraw',{p_id:draft.postId,p_version:0});assert.equal((await one(a,'mine',draft.postId)).withdrawn,true);assert.ok((await a.storage.from('campusfix-reports').download(draft.objectPath)).error);
  });
+ await check('Valid near-3-MiB image passes real multipart app upload with measured overhead',async()=>{const bytes=await sharp({create:{width:1020,height:1024,channels:3,background:'white'}}).png({compressionLevel:0}).toBuffer();assert.ok(bytes.length>3*1024*1024*.99&&bytes.length<=3*1024*1024);const r=await submitImage(bytes,'image/png','Synthetic near-limit upload');assert.ok(r.id,'Near-limit upload persists');evidence.nearLimit={imageBytes:bytes.length,multipartBytes:r.payloadBytes};assert.equal((await one(guest,'home',r.id)).image.width,1020);assert.equal((await fetch(`${base}/api/posts/${r.id}/image`)).status,200);await rpc(a,'campusfix_withdraw',{p_id:r.id,p_version:0});assert.equal((await fetch(`${base}/api/posts/${r.id}/image`)).status,404);});
  const uploaded=[];
  await check('Real application JPEG, PNG and WebP uploads persist sanitized images',async()=>{
   for(const format of ['jpeg','png','webp']){
@@ -83,19 +84,19 @@ try{
    const result=await submitImage(bytes,`image/${format}`,`Synthetic ${format} upload validation`);assert.ok(result.id,`Upload ${format}: ${result.status}; ${result.html?.includes('Image upload did not complete')?'Storage/finalization failed':'No redirect'}`);
    const post=await one(guest,'home',result.id);assert.equal(post.image.src,`/api/posts/${result.id}/image`);assert.equal(post.image.width,36);assert.equal(post.authorLabel,'Anonymous student');
    const path=await rpc(guest,'campusfix_image_path',{p_id:result.id});assert.ok(path.endsWith('.webp'));assert.ok(!path.includes(handoff.actors.studentA.id));
-   const response=await fetch(`${base}${post.image.src}`);if(response.status!==200){const session=(await a.auth.getSession()).data.session;for(const endpoint of ['object','object/authenticated']){const probe=await fetch(`${url}/storage/v1/${endpoint}/campusfix-reports/${path}`,{headers:{apikey:key,Authorization:`Bearer ${session.access_token}`}});console.log(`Diagnostic ${endpoint}: ${probe.status}`);}}assert.equal(response.status,200);assert.ok(response.headers.get('cache-control').includes('no-store'));assert.equal(response.headers.get('content-type'),'image/webp');assert.equal((await sharp(Buffer.from(await response.arrayBuffer())).metadata()).format,'webp');
+   const response=await fetch(`${base}${post.image.src}`);assert.equal(response.status,200);assert.ok(response.headers.get('cache-control').includes('no-store'));assert.equal(response.headers.get('content-type'),'image/webp');const persisted=Buffer.from(await response.arrayBuffer()),expected=await sharp(bytes,{failOn:'warning',limitInputPixels:25_000_000}).rotate().webp({quality:82}).toBuffer();assert.equal(createHash('sha256').update(persisted).digest('hex'),createHash('sha256').update(expected).digest('hex'),'Stored image exactly matches server-sanitized bytes');assert.equal((await sharp(persisted).metadata()).format,'webp');
    assert.equal((await guest.storage.from('campusfix-reports').download(path)).error,null);const info=await guest.storage.from('campusfix-reports').info(path);assert.equal(info.error,null);const metadata=JSON.stringify(info.data),dto=JSON.stringify(post);for(const actor of Object.values(handoff.actors)){assert.ok(!metadata.includes(actor.id)&&!metadata.includes(actor.email),'Storage metadata identity protection');assert.ok(!dto.includes(actor.id)&&!dto.includes(actor.email),'Public DTO identity protection');}uploaded.push({id:result.id,path});
   }
  });
  await check('Server rejects malformed, spoofed, oversized and restricted report uploads',async()=>{
   const png=await sharp({create:{width:10,height:10,channels:3,background:'white'}}).png().toBuffer();
-  for(const [bytes,mime,changes]of [[Buffer.from('not an image'),'image/png',{}],[png,'image/jpeg',{}],[Buffer.alloc(5*1024*1024+1),'image/png',{}],[png,'image/png',{confidential:'on'}],[png,'image/png',{category:'uni-academic',location:''}]]){const result=await submitImage(bytes,mime,'Synthetic rejected upload',changes);assert.ok(!result.id);assert.equal(result.status,200);assert.ok(result.html.includes('role="alert"'));}
+  for(const [bytes,mime,changes]of [[Buffer.from('not an image'),'image/png',{}],[png,'image/jpeg',{}],[Buffer.alloc(3*1024*1024+1),'image/png',{}],[png,'image/png',{confidential:'on'}],[png,'image/png',{category:'uni-academic',location:''}]]){const result=await submitImage(bytes,mime,'Synthetic rejected upload',changes);assert.ok(!result.id);assert.equal(result.status,200);assert.ok(result.html.includes('role="alert"'));}
  });
  await check('Download-only Storage prevents signing, replacement and hidden/withdrawn retrieval',async()=>{
   for(const {id,path} of uploaded){
    for(const c of [guest,a,b]){assert.ok((await c.storage.from('campusfix-reports').createSignedUrl(path,60)).error,'Signing must be denied');const many=await c.storage.from('campusfix-reports').createSignedUrls([path],60);assert.ok(many.error||many.data?.every(item=>item.error&&!item.signedUrl),'Batch signing must be denied');}
    assert.ok((await b.storage.from('campusfix-reports').upload(path,Buffer.from('replacement'),{contentType:'image/webp',upsert:true})).error);const listing=await guest.storage.from('campusfix-reports').list();assert.ok(listing.error||listing.data?.length===0,'Listing denied');
-   const p=await one(a,'mine',id);if(id===uploaded[0].id){await rpc(b,'campusfix_flag',{p_id:id,p_reason:'misleading'});await rpc(moderator,'campusfix_moderate',{p_id:id,p_action:'hide',p_reason:'Fictional image hide regression.'});assert.equal((await one(moderator,'review',id)).moderation,'hidden');}else await rpc(a,'campusfix_withdraw',{p_id:id,p_version:p.version});
+   const p=await one(a,'mine',id);if(id===uploaded[0].id){await rpc(b,'campusfix_flag',{p_id:id,p_reason:'misleading'});await rpc(moderator,'campusfix_moderate',{p_id:id,p_version:0,p_action:'hide',p_reason:'Fictional image hide regression.'});assert.equal((await one(moderator,'review',id)).moderation,'hidden');}else await rpc(a,'campusfix_withdraw',{p_id:id,p_version:p.version});
    assert.equal(await one(guest,'home',id),undefined);assert.equal(await rpc(guest,'campusfix_image_path',{p_id:id}),null);
    for(const c of [guest,a,b,moderator])assert.ok((await c.storage.from('campusfix-reports').download(path)).error,'Stored bytes must no longer be retrievable');
    assert.equal((await fetch(`${base}/api/posts/${id}/image`)).status,404,'Image route denies access');const detail=await fetch(`${base}/posts/${id}`),html=await detail.text();assert.ok(detail.status===404||(detail.status===200&&html.includes('NEXT_HTTP_ERROR_FALLBACK;404')),'Next streamed not-found response');assert.ok(!html.includes(`Synthetic ${id===uploaded[0].id?'jpeg':id===uploaded[1].id?'png':'webp'} upload validation`),'Hidden report title absent from rendered payload');

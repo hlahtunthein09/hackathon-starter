@@ -5,7 +5,7 @@ import type {Database,Json} from '@/lib/supabase/database.types';
 import {validateImage} from './image-validation';
 import {z} from 'zod';
 export async function uploadIssue(client:SupabaseClient<Database>,actorId:string,input:Json,file:File) {
- if(file.size>5*1024*1024)throw new Error('Image must be no larger than 5 MB.');
+ if(file.size>3*1024*1024)throw new Error('Image must be no larger than 3 MB.');
  const image=await validateImage(Buffer.from(await file.arrayBuffer()),file.type);
  const secret=process.env.CAMPUSFIX_UPLOAD_SECRET;
  if(!secret)throw new Error('Image uploads are not configured. Please try again later.');

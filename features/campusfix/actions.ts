@@ -92,13 +92,13 @@ export async function interact(_: ActionState, form: FormData): Promise<ActionSt
       const decision = z.enum(['keep','hide','publish']).parse(value(form, 'decision'));
       const reason = z.string().trim().min(3).max(500).parse(value(form, 'reason'));
       if (decision === 'publish' && form.get('safe') !== 'on') return { error: 'Confirm independent review for nonidentifying constructive content.' };
-      result = await client.rpc('campusfix_moderate', { p_id: id, p_action: decision, p_reason: reason });
+      result = await client.rpc('campusfix_moderate', { p_id: id, p_action: decision, p_reason: reason, p_version:z.coerce.number().int().nonnegative().parse(value(form,'version')) });
     } else if (action === 'transition') {
       const input = transitionInput.parse({ id, expected: value(form, 'expected'), next: value(form, 'next'), response: value(form, 'response') });
       if (['resolved','open'].includes(input.next) && form.get('confirm') !== 'on') return { error: 'Confirm this status change first.' };
       result = await client.rpc('campusfix_transition', { p_id: id, p_expected: input.expected, p_next: input.next, p_response: input.response });
     } else return { error: 'Invalid action.' };
-    if (result.error) return { error: 'Change was not saved. Refresh and check your permissions or the current post status.' };
+    if (result.error) return { error: action==='moderate'&&result.error.code==='40001'?'This post changed. Refresh and review the current content before making a decision.':'Change was not saved. Refresh and check your permissions or the current post status.' };
     refreshFeeds();
     return { success: 'Saved.' };
   } catch (error) {
